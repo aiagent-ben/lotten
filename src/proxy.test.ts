@@ -6,8 +6,14 @@ vi.mock('@supabase/ssr', () => ({
   createServerClient: vi.fn(),
 }));
 
-function makeRequest(path: string) {
-  return new NextRequest(new URL(path, 'http://localhost:3000'));
+function makeRequest(path: string, cookies?: Record<string, string>) {
+  const req = new NextRequest(new URL(`http://localhost:3000${path}`));
+  if (cookies) {
+    for (const [name, value] of Object.entries(cookies)) {
+      req.cookies.set(name, value);
+    }
+  }
+  return req;
 }
 
 function mockSupabase(opts: {
@@ -149,22 +155,24 @@ describe('proxy - locale handling', () => {
     vi.clearAllMocks();
   });
 
-  it('redirects root / directly to /en without a trailing slash', async () => {
+  it('redirects root / directly to /en without a trailing slash with 301', async () => {
     mockSupabase({ user: null, settings: null });
     const proxy = await loadProxy();
 
     const res = await proxy(makeRequest('/'));
 
+    expect(res.status).toBe(301);
     const location = new URL(res.headers.get('location')!);
     expect(location.pathname).toBe('/en');
   });
 
-  it('redirects root / with query string directly to /en preserving query params', async () => {
+  it('redirects root / with query string directly to /en preserving query params with 301', async () => {
     mockSupabase({ user: null, settings: null });
     const proxy = await loadProxy();
 
     const res = await proxy(makeRequest('/?utm_source=test'));
 
+    expect(res.status).toBe(301);
     const location = new URL(res.headers.get('location')!);
     expect(location.pathname).toBe('/en');
     expect(location.search).toBe('?utm_source=test');
@@ -188,18 +196,31 @@ describe('proxy - locale handling', () => {
     expect(matcherRegex.test('/en/products')).toBe(true);
   });
 
-  it('redirects a bare path to the default locale', async () => {
+  it('redirects a bare path to the default locale with 301', async () => {
     mockSupabase({ user: null, settings: null });
     const proxy = await loadProxy();
 
     const res = await proxy(makeRequest('/products'));
 
+    expect(res.status).toBe(301);
     const location = new URL(res.headers.get('location')!);
     expect(location.pathname).toBe('/en/products');
   });
 
-  it('passes locale-prefixed requests through when maintenance mode is off', async () => {
-    mockSupabase({ user: null, settings: { maintenance_mode: false } });
+  it('collapses double slashes and trailing slashes in a single 301 redirect', async () => {
+    mockSupabase({ user: null, settings: null });
+    const proxy = await loadProxy();
+
+    for (const input of ['//en/products', '/en//products/', '//products/', '/products/']) {
+      const res = await proxy(makeRequest(input));
+      expect(res.status).toBe(301);
+      const location = new URL(res.headers.get('location')!);
+      expect(location.pathname).toBe('/en/products');
+    }
+  });
+
+  it('passes locale-prefixed requests through without calling getUser when no sb-* cookie is present', async () => {
+    const { getUser } = mockSupabase({ user: null, settings: { maintenance_mode: false } });
     const proxy = await loadProxy();
 
     const res = await proxy(makeRequest('/en/products'));
@@ -207,6 +228,20 @@ describe('proxy - locale handling', () => {
     expect(res.headers.get('location')).toBeNull();
     expect(res.headers.get('x-middleware-rewrite')).toBeNull();
     expect(res.headers.get('x-middleware-request-x-next-intl-locale')).toBe('en');
+    expect(getUser).not.toHaveBeenCalled();
+  });
+
+  it('calls supabase.auth.getUser on storefront requests when an sb-* cookie is present', async () => {
+    const { getUser } = mockSupabase({
+      user: { id: 'user-1' },
+      settings: { maintenance_mode: false },
+    });
+    const proxy = await loadProxy();
+
+    const res = await proxy(makeRequest('/en/products', { 'sb-test-auth-token': 'token' }));
+
+    expect(res.headers.get('location')).toBeNull();
+    expect(getUser).toHaveBeenCalledTimes(1);
   });
 
   it('propagates the matched locale header for /my requests', async () => {

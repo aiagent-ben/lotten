@@ -9,7 +9,12 @@ import { format } from 'date-fns';
 import NewsletterForm from '@/components/NewsletterForm';
 import { getCollectionName } from '@/lib/collections';
 import { getDateFnsLocale } from '@/lib/i18n/localize';
-import { buildLocaleAlternates } from '@/lib/i18n/seo';
+import {
+  buildLocaleAlternates,
+  buildLocaleOpenGraph,
+  formatMetaDescription,
+  formatMetaTitle,
+} from '@/lib/i18n/seo';
 import { locales, type Locale } from '@/i18n/routing';
 import { Factory, TreePine, ShieldCheck, BookOpen, ArrowRight, Clock, Calendar } from 'lucide-react';
 
@@ -24,11 +29,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!locales.includes(locale as Locale)) return {};
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'home' });
+  const title = formatMetaTitle(t('meta_title'), { includeTemplateSuffix: false });
+  const description = formatMetaDescription(t('meta_description'), undefined, { locale });
 
   return {
-    title: t('meta_title'),
-    description: t('meta_description'),
+    title: { absolute: title },
+    description,
     alternates: buildLocaleAlternates(locale, ''),
+    openGraph: buildLocaleOpenGraph({
+      locale,
+      pathname: '',
+      title,
+      description,
+    }),
   };
 }
 

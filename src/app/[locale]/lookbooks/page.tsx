@@ -4,7 +4,12 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getContentList } from '@/lib/data/content';
 import { toTermKey } from '@/lib/i18n/localize';
-import { buildLocaleAlternates } from '@/lib/i18n/seo';
+import {
+  buildLocaleAlternates,
+  buildLocaleOpenGraph,
+  formatMetaDescription,
+  formatMetaTitle,
+} from '@/lib/i18n/seo';
 import { locales, type Locale } from '@/i18n/routing';
 import { ChevronRight, MapPin, Image as ImageIcon, ShoppingBag } from 'lucide-react';
 
@@ -23,10 +28,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!locales.includes(locale as Locale)) return {};
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'lookbook' });
+  const title = formatMetaTitle(t('meta_title'));
+  const description = formatMetaDescription(t('meta_description'), undefined, { locale });
   return {
-    title: t('meta_title'),
-    description: t('meta_description'),
+    title,
+    description,
     alternates: buildLocaleAlternates(locale, '/lookbooks'),
+    openGraph: buildLocaleOpenGraph({
+      locale,
+      pathname: '/lookbooks',
+      title,
+      description,
+    }),
   };
 }
 

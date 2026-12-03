@@ -1,7 +1,7 @@
 {
   "metadata": {
     "site_title": "Lotten — Perabot Kayu Oak Malaysia Terpilih",
-    "site_description": "Perabot kayu oak Malaysia terpilih untuk rumah moden — terus dari kilang ke pintu anda.",
+    "site_description": "Perabot kayu oak Malaysia padu terpilih untuk rumah moden — terus dari bengkel dengan penghantaran ke Semenanjung Malaysia dan Singapura.",
     "og_image_alt": "Lotten - Perabot Kayu Oak Malaysia"
   },
   "nav": {
@@ -76,7 +76,7 @@
   },
   "home": {
     "meta_title": "Lotten — Perabot Kayu Oak Malaysia Terpilih",
-    "meta_description": "Perabot kayu oak Malaysia terpilih untuk rumah moden — terus dari kilang ke pintu anda.",
+    "meta_description": "Perabot kayu oak Malaysia padu terpilih untuk rumah moden — terus dari bengkel dengan penghantaran ke Semenanjung Malaysia dan Singapura.",
     "hero_badge": "Terus dari Pengeluar",
     "hero_title_line1": "Perabot Kayu Oak Malaysia Terpilih",
     "hero_title_line2": "untuk Rumah Moden",
@@ -127,12 +127,12 @@
     "newsletter_note": "Tiada spam. Berhenti melanggan bila-bila masa."
   },
   "about": {
-    "meta_title": "Tentang LottenFurniture",
+    "meta_title": "Tentang Lotten — Pembuat Perabot Kayu Oak Malaysia",
     "meta_description": "LottenFurniture ialah pembuat perabot Kayu Oak Malaysia terus kepada pengguna. Kami mengawal setiap langkah dari kayu hingga kemasan — perabot tulen pada harga berpatutan.",
     "title": "Tentang LottenFurniture",
     "p1": "Lotten ialah pembuat perabot terus kepada pengguna yang mengkhususkan diri dalam Kayu Oak Malaysia — kayu keras yang dihargai kerana ira yang kemas, tona hangat dan kestabilan dimensi. Rekaan kami dicipta untuk rumah sebenar: siluet ringkas, tanggam kukuh dan kemasan yang menua dengan indah.",
     "p2": "Kami mengawal keseluruhan proses daripada pemilihan kayu hingga kemasan akhir di bengkel kami di Malaysia. Tiada orang tengah, tiada tokokan bilik pameran dan tiada harga senarai yang melambung. Setiap produk ditetapkan harganya mengikut kos sebenar pembuatan — ditambah margin yang adil.",
-    "p3": "Hasilnya ialah perabot bermutu tinggi pada harga terus daripada pengeluar, dihantar ke rumah di seluruh Malaysia. Kami percaya pada ketukangan yang menghormati bahan, pembuat dan pelanggan secara seimbang.",
+    "p3": "Hasilnya ialah perabot bermutu tinggi pada harga terus daripada pengeluar, dihantar ke rumah di seluruh Semenanjung Malaysia dan Singapura. Kami percaya pada ketukangan yang menghormati bahan, pembuat dan pelanggan secara seimbang.",
     "what_we_make": "Apa yang Kami Hasilkan",
     "item_1_strong": "Kabinet TV dan almari sisi",
     "item_1_text": "untuk ruang tamu, dinding media dan ruang makan.",
@@ -148,7 +148,7 @@
     "promise_suffix": "— kami lazimnya membalas dalam satu hari bekerja."
   },
   "contact": {
-    "meta_title": "Hubungi LottenFurniture",
+    "meta_title": "Hubungi Lotten — Pertanyaan Perabot & Pameran",
     "meta_description": "Ada soalan tentang produk, kemasan atau penghantaran? Hubungi pasukan LottenFurniture — kami lazimnya membalas dalam satu hari bekerja.",
     "title": "Hubungi Kami",
     "subtitle": "Mempunyai soalan tentang sesuatu perabot, kemasan atau jadual penghantaran? Kami lazimnya membalas dalam tempoh satu hari bekerja. Pilih saluran yang paling mudah untuk anda.",
@@ -164,7 +164,7 @@
   },
   "faq": {
     "meta_title": "Soalan Lazim",
-    "meta_description": "Jawapan kepada soalan lazim tentang LottenFurniture — saiz, kemasan, tempoh penghantaran dan pemulangan.",
+    "meta_description": "Jawapan kepada soalan lazim tentang LottenFurniture — saiz Kayu Oak Malaysia, pilihan kemasan, tempoh penghantaran dan dasar pemulangan 30 hari.",
     "title": "Soalan Lazim",
     "still_question_prefix": "Masih ada soalan?",
     "still_question_link": "Hubungi pasukan LottenFurniture",
@@ -173,8 +173,8 @@
     "a1": "Kebanyakan perabot dibina menggunakan Kayu Oak Malaysia padu untuk bahagian struktur (kaki, bingkai, permukaan atas) dan menggunakan MDF bervenir ash untuk panel badan — binaan standard industri yang sama seperti perabot premium. Spesifikasi setiap produk menyenaraikan bahan dan kemasan secara terperinci.",
     "q2": "Berapa lamakah tempoh penghantaran?",
     "a2": "Item sedia ada biasanya dihantar dalam masa 3–5 hari bekerja. Item tempahan khas mengambil masa 6–10 minggu bergantung pada koleksi. Tempoh menunggu bagi setiap produk dipaparkan pada halaman perincian dan halaman maklumat penghantaran kami.",
-    "q3": "Adakah anda menghantar ke luar Malaysia?",
-    "a3": "Buat masa ini kami menghantar ke seluruh Semenanjung Malaysia serta Sabah dan Sarawak. Untuk pertanyaan antarabangsa, sila e-mel sales@lottenfurniture.com untuk sebut harga berasingan.",
+    "q3": "Ke manakah anda membuat penghantaran? Adakah anda menghantar ke Singapura?",
+    "a3": "Kami membuat penghantaran ke seluruh Semenanjung Malaysia dan Singapura. Kos penghantaran bergantung pada lokasi dan saiz pesanan, jadi sila hubungi pasukan jualan kami di sales@lottenfurniture.com untuk sebut harga.",
     "q4": "Apakah pilihan kemasan yang tersedia?",
     "a4": "Kemasan berbeza mengikut koleksi — Semula Jadi, Koko, Walnut, Marmar Putih, Sapuan Putih, Hitam serta beberapa kod aksen (Emas, Biru Angkasa). Setiap halaman produk menyenaraikan kod kemasan berserta bahan yang digunakan.",
     "q5": "Bolehkah saya melihat perabot sebelum membeli?",
@@ -183,31 +183,31 @@
     "a6": "Kami menerima pemulangan dalam tempoh 30 hari dari tarikh penghantaran bagi item yang tidak rosak, belum digunakan dan masih dalam pembungkusan asal. Perabot tempahan khas tidak boleh dipulangkan kecuali jika terdapat kecacatan. Sila lihat halaman pemulangan untuk butiran penuh."
   },
   "shipping": {
-    "meta_title": "Maklumat Penghantaran",
-    "meta_description": "Tempoh penghantaran dan pilihan kurier bagi perabot Lotten di seluruh Malaysia.",
+    "meta_title": "Penghantaran ke Semenanjung Malaysia & Singapura",
+    "meta_description": "Penghantaran perabot ke Semenanjung Malaysia dan Singapura. Lihat tempoh penghantaran dan hubungi pasukan jualan kami untuk sebut harga.",
     "title": "Maklumat Penghantaran",
-    "subtitle": "Kami membuat penghantaran ke seluruh Semenanjung Malaysia serta Sabah dan Sarawak. Semua penghantaran diuruskan secara dalaman — tanpa logistik pihak ketiga — agar perabot anda tiba dalam keadaan sempurna.",
+    "subtitle": "Kami membuat penghantaran ke seluruh Semenanjung Malaysia dan Singapura. Semua penghantaran diuruskan secara dalaman — tanpa logistik pihak ketiga — agar perabot anda tiba dalam keadaan sempurna.",
     "timelines_title": "Tempoh Penghantaran",
     "stocked_strong": "Item sedia ada:",
-    "stocked_text": "3–5 hari bekerja di Semenanjung Malaysia; 5–10 hari bekerja ke Sabah & Sarawak.",
+    "stocked_text": "3–5 hari bekerja di Semenanjung Malaysia; jadual penghantaran ke Singapura diselaraskan oleh pasukan jualan kami.",
     "mto_strong": "Item tempahan khas:",
     "mto_text": "6–10 minggu bergantung pada koleksi dan kemasan. Tempoh menunggu bagi setiap produk dipaparkan pada halaman perinciannya.",
     "custom_strong": "Pesanan tersuai:",
     "custom_text": "Sebut harga diberikan secara berasingan semasa pesanan dibuat.",
-    "rates_title": "Kadar Penghantaran",
-    "rates_intro": "Kadar penghantaran tetap dikira semasa daftar keluar berdasarkan negeri dan saiz pesanan:",
-    "rate_peninsular": "Semenanjung Malaysia: RM 150 setiap penghantaran.",
-    "rate_east": "Sabah dan Sarawak: RM 250 setiap penghantaran.",
-    "rate_free": "Pesanan melebihi RM 2,000 menikmati penghantaran percuma di Semenanjung Malaysia.",
-    "rates_note": "Kadar disemak setiap suku tahun. Sahkan jumlah semasa daftar keluar sebelum membuat pesanan.",
+    "rates_title": "Sebut Harga Penghantaran",
+    "rates_intro": "Kos penghantaran ke Semenanjung Malaysia dan Singapura bergantung pada lokasi penghantaran, saiz pesanan serta keperluan akses dan tidak menggunakan kadar tetap.",
+    "rates_contact_prefix": "Sila",
+    "rates_contact_link": "hubungi pasukan jualan kami",
+    "rates_contact_suffix": "atau e-mel sales@lottenfurniture.com berserta senarai item dan alamat penghantaran untuk mendapatkan sebut harga.",
+    "rates_note": "Kos penghantaran akan disahkan secara bertulis sebelum pesanan anda dijadualkan untuk dihantar.",
     "track_title": "Jejaki Pesanan Anda",
     "track_prefix": "Setelah pesanan dihantar, kami akan menghantar pautan penjejakan melalui e-mel. Menghadapi masalah?",
     "track_link": "Hubungi pasukan Lotten",
     "track_suffix": "dan kami akan membantu menyelesaikannya."
   },
   "returns": {
-    "meta_title": "Pemulangan & Pertukaran",
-    "meta_description": "Dasar pemulangan 30 hari Lotten bagi item tidak rosak serta syarat bagi perabot tempahan khas.",
+    "meta_title": "Dasar Pemulangan & Pertukaran 30 Hari",
+    "meta_description": "Baca dasar pemulangan dan pertukaran 30 hari Lotten bagi perabot sedia ada yang tidak rosak, tempoh bayaran balik dan syarat tempahan khas.",
     "title": "Pemulangan & Pertukaran",
     "subtitle": "Kami mahu anda benar-benar selesa dengan perabot anda. Jika sesuatu item tidak sesuai dengan ruang anda, anda mempunyai 30 hari dari tarikh penerimaan untuk memulangkannya.",
     "eligibility_title": "Kelayakan",
@@ -280,7 +280,7 @@
     "view_all_collection": "Lihat Semua {name} →",
     "carousel_pages_aria": "Halaman karusel",
     "go_to_page_aria": "Pergi ke halaman {page}",
-    "products_page_title": "Semua Produk",
+    "products_page_title": "Semua Produk Perabot Kayu Oak Malaysia",
     "products_page_meta_desc": "Terokai koleksi lengkap perabot Kayu Oak Malaysia bermutu tinggi — kabinet TV, almari sisi, meja makan, meja kerja dan banyak lagi.",
     "products_page_subtitle": "Temui rangkaian lengkap perabot Kayu Oak Malaysia bermutu tinggi kami, direka khas untuk ruang kediaman moden.",
     "showing_in_collection": "Memaparkan {count} produk dalam {collection}",
@@ -313,8 +313,8 @@
     "clear_all": "Kosongkan semua"
   },
   "collection": {
-    "meta_title": "Koleksi",
-    "meta_description": "Terokai koleksi perabot pilihan kami, masing-masing dengan falsafah reka bentuk dan pilihan kemasan tersendiri.",
+    "meta_title": "Koleksi Perabot Kayu Oak Malaysia Terpilih",
+    "meta_description": "Terokai koleksi perabot Kayu Oak Malaysia terpilih merentasi NestHouZ, NestNordic dan Luooma, masing-masing dengan gaya dan kemasan tersendiri.",
     "meta_not_found": "Koleksi Tidak Dijumpai",
     "meta_collection_title": "Koleksi {name}",
     "badge": "Koleksi Terpilih",
@@ -349,7 +349,7 @@
     "view_collection_aria": "Lihat koleksi {name}"
   },
   "blog": {
-    "meta_title": "Blog - Lotten",
+    "meta_title": "Jurnal & Blog Perabot Kayu Oak Malaysia",
     "meta_description": "Berita terkini, trend dan inspirasi daripada Lotten. Temui pandangan mengenai perabot Kayu Oak Malaysia, tip penggayaan dan trend reka bentuk.",
     "not_found": "Artikel Tidak Dijumpai",
     "badge": "Jurnal",
@@ -368,7 +368,7 @@
     "all_blog_posts": "Semua Artikel Blog"
   },
   "guide": {
-    "meta_title": "Panduan Penjagaan - Lotten",
+    "meta_title": "Panduan Penjagaan Perabot Kayu Oak",
     "meta_description": "Panduan penjagaan lengkap untuk perabot Kayu Oak Malaysia anda. Pelajari cara menyelenggara, membersih dan melindungi pelaburan anda.",
     "not_found": "Panduan Tidak Dijumpai",
     "badge": "Panduan Penjagaan",
@@ -397,7 +397,7 @@
     "share": "Kongsi"
   },
   "lookbook": {
-    "meta_title": "Lookbook - Lotten",
+    "meta_title": "Lookbook Ruang & Inspirasi Perabot Oak",
     "meta_description": "Inspirasi ruang pilihan dan lookbook sedia dibeli. Temui ruang bergaya yang menampilkan koleksi perabot Kayu Oak Malaysia kami.",
     "not_found": "Lookbook Tidak Dijumpai",
     "badge": "Lookbook Editorial",
@@ -437,8 +437,8 @@
     "product_fallback": "Produk {id}"
   },
   "search": {
-    "meta_title": "Cari Produk",
-    "meta_description": "Cari dan tapis koleksi perabot Kayu Oak Malaysia terpilih Lotten",
+    "meta_title": "Cari Perabot Kayu Oak Malaysia",
+    "meta_description": "Cari dan tapis katalog perabot Kayu Oak Malaysia terpilih Lotten mengikut koleksi, kategori, kemasan dan harga untuk kediaman anda.",
     "loading": "Memuatkan carian...",
     "placeholder": "Cari perabot... (cth., \"kabinet tv\", \"meja makan oak\")",
     "button": "Cari",

@@ -4,7 +4,12 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getAllActiveProducts, formatPrice, getCollections } from '@/lib/data/products';
 import { CANONICAL_CATEGORIES } from '@/lib/constants/categories';
-import { buildLocaleAlternates } from '@/lib/i18n/seo';
+import {
+  buildLocaleAlternates,
+  buildLocaleOpenGraph,
+  formatMetaDescription,
+  formatMetaTitle,
+} from '@/lib/i18n/seo';
 import { locales, type Locale } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import ProductsPageClient from './ProductsPageClient';
@@ -27,10 +32,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!locales.includes(locale as Locale)) return {};
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'product' });
+  const title = formatMetaTitle(t('products_page_title'));
+  const description = formatMetaDescription(t('products_page_meta_desc'), undefined, { locale });
   return {
-    title: t('products_page_title'),
-    description: t('products_page_meta_desc'),
+    title,
+    description,
     alternates: buildLocaleAlternates(locale, '/products'),
+    openGraph: buildLocaleOpenGraph({
+      locale,
+      pathname: '/products',
+      title,
+      description,
+    }),
   };
 }
 

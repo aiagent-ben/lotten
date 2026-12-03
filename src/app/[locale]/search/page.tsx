@@ -2,7 +2,12 @@ import { Metadata } from 'next';
 import { Suspense } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getCollections } from '@/lib/data/products';
-import { buildLocaleAlternates } from '@/lib/i18n/seo';
+import {
+  buildLocaleAlternates,
+  buildLocaleOpenGraph,
+  formatMetaDescription,
+  formatMetaTitle,
+} from '@/lib/i18n/seo';
 import { locales, type Locale } from '@/i18n/routing';
 import SearchPageClient from './SearchPageClient';
 
@@ -15,14 +20,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!locales.includes(locale as Locale)) return {};
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'search' });
+  const title = formatMetaTitle(t('meta_title'));
+  const description = formatMetaDescription(t('meta_description'), undefined, { locale });
   return {
-    title: t('meta_title'),
-    description: t('meta_description'),
+    title,
+    description,
     robots: {
       index: false,
       follow: true,
     },
     alternates: buildLocaleAlternates(locale, '/search'),
+    openGraph: buildLocaleOpenGraph({
+      locale,
+      pathname: '/search',
+      title,
+      description,
+    }),
   };
 }
 

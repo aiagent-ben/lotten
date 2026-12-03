@@ -1,7 +1,7 @@
 {
   "metadata": {
     "site_title": "Lotten — 精选马来西亚橡木家具",
-    "site_description": "为现代家庭精选马来西亚橡木家具 — 工厂直供送到您家门口。",
+    "site_description": "为现代家庭精选实木马来西亚橡木家具 — 工坊直供透明定价，配送覆盖马来西亚半岛与新加坡家居。",
     "og_image_alt": "Lotten - 马来西亚橡木家具"
   },
   "nav": {
@@ -76,7 +76,7 @@
   },
   "home": {
     "meta_title": "Lotten — 精选马来西亚橡木家具",
-    "meta_description": "为现代家庭精选马来西亚橡木家具 — 工厂直供送到您家门口。",
+    "meta_description": "为现代家庭精选实木马来西亚橡木家具 — 工坊直供透明定价，配送覆盖马来西亚半岛与新加坡家居。",
     "hero_badge": "制造商直供",
     "hero_title_line1": "精选马来西亚橡木家具",
     "hero_title_line2": "专为现代家居打造",
@@ -127,12 +127,12 @@
     "newsletter_note": "绝无垃圾邮件，随时可退订。"
   },
   "about": {
-    "meta_title": "关于 Lotten",
+    "meta_title": "关于 Lotten — 马来西亚橡木家具直供制造商",
     "meta_description": "Lotten 是一家直面消费者的马来西亚橡木家具制造商。我们掌控从原木到成品的每一步 — 以实在的价格呈现实在的家具。",
     "title": "关于 Lotten",
     "p1": "Lotten 是一家专注于马来西亚橡木的直营家具品牌 — 这种硬木以纹理细腻、色调温润和尺寸稳定而备受推崇。我们的作品为真实生活而设计：简约轮廓、扎实榫卯以及随时间愈显韵味的涂装。",
     "p2": "我们在马来西亚工坊全程掌控从选材到饰面的每一道工序。没有中间商，没有展厅加价，也没有虚高定价。每一件产品的价格都真实反映制造成本与合理利润。",
-    "p3": "最终呈现的是以工厂直供价格交付马来西亚千家万户的传世品质家具。我们相信尊重材质、尊重匠人与尊重顾客的工艺精神。",
+    "p3": "最终呈现的是以工厂直供价格交付马来西亚半岛与新加坡家庭的传世品质家具。我们相信尊重材质、尊重匠人与尊重顾客的工艺精神。",
     "what_we_make": "产品品类",
     "item_1_strong": "电视柜与餐边柜",
     "item_1_text": "适用于客厅、影音墙及餐厅空间。",
@@ -148,7 +148,7 @@
     "promise_suffix": "— 我们通常会在一个工作日内回复。"
   },
   "contact": {
-    "meta_title": "联系 LottenFurniture",
+    "meta_title": "联系 Lotten — 家具咨询、展厅预约与配送客服",
     "meta_description": "对产品、饰面或配送有疑问？联系 LottenFurniture 团队 — 我们通常会在一个工作日内回复。",
     "title": "联系我们",
     "subtitle": "对单品、饰面或配送时间有疑问？我们通常会在一个工作日内回复。欢迎选择最方便您的方式联系我们。",
@@ -164,7 +164,7 @@
   },
   "faq": {
     "meta_title": "常见问题",
-    "meta_description": "关于 LottenFurniture 尺寸、饰面、配送周期与退货政策的常见问题解答。",
+    "meta_description": "解答关于 LottenFurniture 实木马来西亚橡木家具尺寸、饰面选择、现货与定制配送周期以及 30 天退货政策的常见问题。",
     "title": "常见问题",
     "still_question_prefix": "还有其他疑问？",
     "still_question_link": "联系 LottenFurniture 团队",
@@ -173,8 +173,8 @@
     "a1": "大多数家具的结构部件（桌腿、框架、桌面）采用实木马来西亚橡木，面板箱体则采用白蜡木贴面 MDF — 这是高端家具行业普遍采用的标准工艺。每款产品详情页都会详细列出所用材料与饰面。",
     "q2": "配送需要多长时间？",
     "a2": "现货商品通常在 3–5 个工作日内发出。定制或按单生产商品的交货周期约为 6–10 周，具体取决于系列。每款产品的交货周期均展示在详情页及配送信息页面。",
-    "q3": "是否支持马来西亚以外地区配送？",
-    "a3": "目前我们提供马来西亚半岛及东马地区的配送服务。如有国际采购需求，请发送邮件至 sales@lottenfurniture.com，我们将单独为您报价。",
+    "q3": "你们支持哪些地区配送？可以配送到新加坡吗？",
+    "a3": "我们的配送服务覆盖马来西亚半岛及新加坡。运费将根据收货地点与订单规模核算，请联系我们的销售团队（sales@lottenfurniture.com）获取专属配送报价。",
     "q4": "提供哪些饰面颜色？",
     "a4": "不同系列提供的饰面有所不同 — 原木色、可可色、胡桃木色、白色大理石纹、白洗色、黑色以及少量点缀色（金色、太空蓝）。每个产品页面都列有饰面代码与材料说明。",
     "q5": "购买前可以实地看样吗？",
@@ -183,31 +183,31 @@
     "a6": "对于完好、未使用且保留原包装的商品，我们支持自收货起 30 天内退货。定制及按单生产商品除质量缺陷外不支持退货。详情请参阅退换货政策页面。"
   },
   "shipping": {
-    "meta_title": "配送信息",
-    "meta_description": "Lotten 家具在马来西亚境内的配送时效与运费说明。",
+    "meta_title": "马来西亚半岛与新加坡配送信息与交期说明",
+    "meta_description": "Lotten 马来西亚橡木家具配送覆盖马来西亚半岛与新加坡。了解现货与定制交期，并联系我们的销售团队获取专属运费报价。",
     "title": "配送信息",
-    "subtitle": "我们为马来西亚半岛及东马全境提供配送服务。所有配送均由自有团队负责 — 不经第三方物流 — 确保您的家具以出厂时的完美状态送达。",
+    "subtitle": "我们为马来西亚半岛及新加坡提供配送服务。所有配送均由自有团队负责 — 不经第三方物流 — 确保您的家具以出厂时的完美状态送达。",
     "timelines_title": "配送时效",
     "stocked_strong": "现货商品：",
-    "stocked_text": "马来西亚半岛 3–5 个工作日；东马 5–10 个工作日。",
+    "stocked_text": "马来西亚半岛 3–5 个工作日；新加坡配送日程将由我们的销售团队为您协调安排。",
     "mto_strong": "按单生产商品：",
     "mto_text": "6–10 周，视系列和饰面而定。每件产品的具体交货周期均标注于详情页。",
     "custom_strong": "定制订单：",
     "custom_text": "下单时单独提供交期与报价。",
-    "rates_title": "配送费用",
-    "rates_intro": "统一运费将在结账时根据所在州属及订单规格计算：",
-    "rate_peninsular": "马来西亚半岛：每笔配送 RM 150。",
-    "rate_east": "沙巴与砂拉越：每笔配送 RM 250。",
-    "rate_free": "马来西亚半岛地区订单满 RM 2,000 免运费。",
-    "rates_note": "运费每季度复核一次，下单前请在结账页面确认。",
+    "rates_title": "运费报价",
+    "rates_intro": "马来西亚半岛及新加坡的配送费用不采用固定费率，而是根据收货地址、订单规模及入户搬运条件单独核算。",
+    "rates_contact_prefix": "请",
+    "rates_contact_link": "联系我们的销售团队",
+    "rates_contact_suffix": "或发送邮件至 sales@lottenfurniture.com 并附上产品清单与收货地址，我们将为您提供运费报价。",
+    "rates_note": "所有运费均会在安排发货前与您书面确认。",
     "track_title": "追踪您的订单",
     "track_prefix": "订单发货后，我们将通过电子邮件发送物流追踪链接。遇到问题？",
     "track_link": "联系 Lotten 团队",
     "track_suffix": "我们将为您妥善处理。"
   },
   "returns": {
-    "meta_title": "退换货政策",
-    "meta_description": "Lotten 完好商品 30 天退货政策及按单生产家具的退换条件说明。",
+    "meta_title": "30 天退换货政策与退款流程说明",
+    "meta_description": "查阅 Lotten 完好现货家具 30 天退换货政策、退款处理时效以及按单生产和定制橡木家具的退换条件说明。",
     "title": "退换货政策",
     "subtitle": "我们希望您能真正与家具舒适共处。如果某件家具不适合您的空间，您可在收货后 30 天内申请退货。",
     "eligibility_title": "退货资格",
@@ -280,7 +280,7 @@
     "view_all_collection": "查看全部 {name} →",
     "carousel_pages_aria": "轮播页码",
     "go_to_page_aria": "跳转至第 {page} 页",
-    "products_page_title": "全部产品",
+    "products_page_title": "全部马来西亚橡木家具产品系列",
     "products_page_meta_desc": "浏览我们完整的马来西亚橡木家具系列 — 电视柜、餐边柜、餐桌、书桌等。",
     "products_page_subtitle": "探索我们专为现代生活空间手工打造的优质马来西亚橡木家具全系列。",
     "showing_in_collection": "显示 {collection} 系列中的 {count} 款产品",
@@ -313,8 +313,8 @@
     "clear_all": "清除全部"
   },
   "collection": {
-    "meta_title": "家具系列",
-    "meta_description": "探索我们精选的家具系列，每个系列均拥有独特的设计理念与饰面选择。",
+    "meta_title": "精选马来西亚橡木家具系列总览",
+    "meta_description": "探索 NestHouZ、NestNordic 与 Luooma 三大精选马来西亚橡木家具系列，了解各系列的设计理念与饰面选择。",
     "meta_not_found": "未找到该系列",
     "meta_collection_title": "{name} 系列",
     "badge": "精选系列",
@@ -349,7 +349,7 @@
     "view_collection_aria": "查看 {name} 系列"
   },
   "blog": {
-    "meta_title": "日志 - Lotten",
+    "meta_title": "马来西亚橡木家具日志、设计趋势与家居灵感",
     "meta_description": "Lotten 最新资讯、趋势与家居灵感。探索马来西亚橡木家具洞察、搭配技巧与设计潮流。",
     "not_found": "未找到文章",
     "badge": "日志",
@@ -368,7 +368,7 @@
     "all_blog_posts": "全部日志文章"
   },
   "guide": {
-    "meta_title": "保养指南 - Lotten",
+    "meta_title": "马来西亚橡木家具保养、清洁与养护指南",
     "meta_description": "马来西亚橡木家具全方位保养指南，学习如何维护、清洁并保护您的家具。",
     "not_found": "未找到指南",
     "badge": "保养指南",
@@ -397,7 +397,7 @@
     "share": "分享"
   },
   "lookbook": {
-    "meta_title": "灵感图集 - Lotten",
+    "meta_title": "马来西亚橡木家具空间灵感图集与实景搭配",
     "meta_description": "精选空间灵感与可购买搭配图集，探索搭配我们马来西亚橡木家具系列的实景空间。",
     "not_found": "未找到图集",
     "badge": "家居灵感图集",
@@ -437,8 +437,8 @@
     "product_fallback": "产品 {id}"
   },
   "search": {
-    "meta_title": "搜索产品",
-    "meta_description": "搜索并筛选 Lotten 精选马来西亚橡木家具系列",
+    "meta_title": "搜索精选马来西亚橡木家具产品",
+    "meta_description": "按系列、品类、饰面与价格搜索并筛选 Lotten 精选马来西亚橡木家具目录，快速找到适合您家居的实木家具。",
     "loading": "正在加载搜索...",
     "placeholder": "搜索家具...（例如：“电视柜”、“橡木餐桌”）",
     "button": "搜索",

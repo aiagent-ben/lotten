@@ -78,67 +78,80 @@ export async function proxy(request: NextRequest) {
     return handleAdminAuth(request, pathname);
   }
 
+  const hasDoubleSlash = pathname.includes('//');
+  const collapsedPath = pathname.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
+
   const matchedLocale = locales.find(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
+    (locale) => collapsedPath.startsWith(`/${locale}/`) || collapsedPath === `/${locale}`
   );
 
-  if (!matchedLocale) {
-    // Redirect to default locale
-    const locale = defaultLocale;
-    const targetPath = pathname === '/' ? `/${locale}` : `/${locale}${pathname}`;
+  if (hasDoubleSlash || !matchedLocale) {
+    const targetPath = !matchedLocale
+      ? collapsedPath === '/'
+        ? `/${defaultLocale}`
+        : `/${defaultLocale}${collapsedPath}`
+      : collapsedPath;
     return NextResponse.redirect(
-      new URL(`${targetPath}${request.nextUrl.search}`, request.url)
+      new URL(`${targetPath}${request.nextUrl.search}`, request.url),
+      301
     );
   }
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-next-intl-locale', matchedLocale);
-  const requestWithLocale = new Request(request.url, {
-    headers: requestHeaders,
-    method: request.method,
-  });
 
   const response = { current: NextResponse.next({ request: { headers: requestHeaders } }) };
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
-          cookiesToSet.forEach(({ name, value }: { name: string; value: string; options: CookieOptions }) => request.cookies.set(name, value));
-          response.current = NextResponse.next({ request: { headers: requestHeaders } });
-          cookiesToSet.forEach(({ name, value, options }: { name: string; value: string; options: CookieOptions }) =>
-            response.current.cookies.set(name, value, options)
-          );
-        },
-      },
-    }
-  );
-  void requestWithLocale;
+  const hasSupabaseAuthCookie = request.cookies
+    .getAll()
+    .some((cookie) => cookie.name.startsWith('sb-'));
+  const needsSettingsRefresh = !cachedSettings || cachedSettingsExpiresAt < Date.now();
 
-  // Refresh session if expired - required for Server Components
-  await supabase.auth.getUser();
+  let settings = cachedSettings;
+  if (hasSupabaseAuthCookie || needsSettingsRefresh) {
+    const supabase = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      {
+        cookies: {
+          getAll() {
+            return request.cookies.getAll();
+          },
+          setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
+            cookiesToSet.forEach(({ name, value }: { name: string; value: string; options: CookieOptions }) => request.cookies.set(name, value));
+            response.current = NextResponse.next({ request: { headers: requestHeaders } });
+            cookiesToSet.forEach(({ name, value, options }: { name: string; value: string; options: CookieOptions }) =>
+              response.current.cookies.set(name, value, options)
+            );
+          },
+        },
+      }
+    );
+
+    if (hasSupabaseAuthCookie) {
+      // Refresh session if expired - required for authenticated visitors
+      await supabase.auth.getUser();
+    }
+
+    if (needsSettingsRefresh) {
+      try {
+        const { data } = await supabase
+          .from('site_settings')
+          .select('settings')
+          .eq('id', 1)
+          .single();
+        settings = data?.settings ?? null;
+        cachedSettings = settings;
+        cachedSettingsExpiresAt = Date.now() + 60_000; // 60 seconds
+      } catch {
+        // Keep previous cachedSettings if site_settings query fails
+      }
+    }
+  }
 
   // Maintenance mode check
   const isMaintenancePage = locales.some(locale =>
-    pathname.startsWith(`/${locale}/maintenance`)
+    collapsedPath.startsWith(`/${locale}/maintenance`)
   );
-
-  // Cache maintenance mode check
-  let settings = cachedSettings;
-  if (!settings || cachedSettingsExpiresAt < Date.now()) {
-    const { data } = await supabase
-      .from('site_settings')
-      .select('settings')
-      .eq('id', 1)
-      .single();
-    settings = data?.settings ?? null;
-    cachedSettings = settings;
-    cachedSettingsExpiresAt = Date.now() + 30_000; // 30 seconds
-  }
 
   if (settings?.maintenance_mode && !isMaintenancePage) {
     const maintenanceUrl = new URL(`/${matchedLocale}/maintenance`, request.url);

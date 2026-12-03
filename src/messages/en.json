@@ -1,7 +1,7 @@
 {
   "metadata": {
     "site_title": "Lotten — Curated Malaysian Oak Furniture",
-    "site_description": "Curated Malaysian Oak furniture for modern homes — direct from manufacturer to your door.",
+    "site_description": "Curated solid Malaysian Oak furniture for modern homes — workshop-direct pieces delivered across Peninsular Malaysia and Singapore.",
     "og_image_alt": "Lotten - Malaysian Oak Furniture"
   },
   "nav": {
@@ -76,7 +76,7 @@
   },
   "home": {
     "meta_title": "Lotten — Curated Malaysian Oak Furniture",
-    "meta_description": "Curated Malaysian Oak furniture for modern homes — direct from manufacturer to your door.",
+    "meta_description": "Curated solid Malaysian Oak furniture for modern homes — workshop-direct pieces delivered across Peninsular Malaysia and Singapore.",
     "hero_badge": "Direct from Manufacturer",
     "hero_title_line1": "Curated Malaysian Oak Furniture",
     "hero_title_line2": "for Modern Homes",
@@ -127,12 +127,12 @@
     "newsletter_note": "No spam. Unsubscribe anytime."
   },
   "about": {
-    "meta_title": "About Lotten",
+    "meta_title": "About Lotten — Malaysian Oak Furniture Maker",
     "meta_description": "Lotten is a direct-to-consumer Malaysian Oak furniture maker. We control every step from timber to finish — honest furniture at honest prices.",
     "title": "About Lotten",
     "p1": "Lotten is a direct-to-consumer furniture maker specialising in Malaysian Oak — a hardwood prized for its tight grain, warm tone, and dimensional stability. Our pieces are designed for real homes: simple silhouettes, honest joinery, and finishes that age gracefully.",
     "p2": "We control the entire journey from timber selection to final finish in our Malaysian workshop. There are no middlemen, no showroom markups, and no inflated list prices. Every product is priced to reflect what it actually costs to make — plus a fair margin.",
-    "p3": "The result is heirloom-quality furniture at manufacturer-direct prices, delivered to homes across Malaysia. We believe in craftsmanship that respects the material, the maker, and the customer in equal measure.",
+    "p3": "The result is heirloom-quality furniture at manufacturer-direct prices, delivered to homes across Peninsular Malaysia and Singapore. We believe in craftsmanship that respects the material, the maker, and the customer in equal measure.",
     "what_we_make": "What We Make",
     "item_1_strong": "TV cabinets and sideboards",
     "item_1_text": "for living rooms, media walls, and dining spaces.",
@@ -148,7 +148,7 @@
     "promise_suffix": "— we typically reply within one business day."
   },
   "contact": {
-    "meta_title": "Contact LottenFurniture",
+    "meta_title": "Contact Lotten — Furniture & Showroom Enquiries",
     "meta_description": "Questions about a product, finish, or delivery? Reach the LottenFurniture team — we typically reply within one business day.",
     "title": "Contact Us",
     "subtitle": "Have a question about a piece, a finish, or a delivery timeline? We typically reply within one business day. Choose whichever channel suits you best.",
@@ -164,7 +164,7 @@
   },
   "faq": {
     "meta_title": "Frequently Asked Questions",
-    "meta_description": "Answers to common questions about LottenFurniture — sizing, finishes, delivery timelines, and returns.",
+    "meta_description": "Answers to common questions about LottenFurniture — solid Malaysian Oak sizing, wood finishes, delivery timelines, and 30-day returns.",
     "title": "Frequently Asked Questions",
     "still_question_prefix": "Still have a question?",
     "still_question_link": "Reach the LottenFurniture team",
@@ -173,8 +173,8 @@
     "a1": "Most pieces are built from solid Malaysian Oak for structural parts (legs, frames, tops) and use MDF with ash veneer for panel bodies — the same industry-standard construction you'll find in premium furniture. Each product's specifications list the materials and finishes in detail.",
     "q2": "How long does delivery take?",
     "a2": "Stocked items typically ship within 3–5 business days. Made-to-order items have a lead time of 6–10 weeks depending on the collection. The lead time for each product is shown on its detail page and on our shipping info page.",
-    "q3": "Do you ship outside Malaysia?",
-    "a3": "Currently we deliver within Peninsular Malaysia and East Malaysia. For international enquiries, please email sales@lottenfurniture.com and we'll quote separately.",
+    "q3": "Where do you deliver? Do you deliver to Singapore?",
+    "a3": "We deliver across Peninsular Malaysia and Singapore. Shipping fees vary by location and order size, so please contact our sales team at sales@lottenfurniture.com for a tailored delivery quote.",
     "q4": "What finishes are available?",
     "a4": "Finishes vary by collection — Natural, Cocoa, Walnut, White Marble, White Wash, Black, and a small number of accent codes (Gold, Space Blue). Each product page lists the finish codes with the materials used.",
     "q5": "Can I see a piece before buying?",
@@ -183,31 +183,31 @@
     "a6": "We accept returns within 30 days of delivery on undamaged, unused items in their original packaging. Custom and made-to-order pieces are non-returnable unless defective. See our returns page for full details."
   },
   "shipping": {
-    "meta_title": "Shipping Information",
-    "meta_description": "Delivery timelines and shipping options for Lotten furniture within Malaysia.",
+    "meta_title": "Delivery to Peninsular Malaysia & Singapore",
+    "meta_description": "Furniture delivery across Peninsular Malaysia and Singapore. View lead times and contact our sales team for a tailored Malaysian Oak shipping quote.",
     "title": "Shipping Information",
-    "subtitle": "We deliver throughout Peninsular Malaysia and East Malaysia. All shipping is handled in-house — no third-party logistics — so your piece arrives exactly as it left the workshop.",
+    "subtitle": "We deliver throughout Peninsular Malaysia and Singapore. All shipping is handled in-house — no third-party logistics — so your piece arrives exactly as it left the workshop.",
     "timelines_title": "Delivery Timelines",
     "stocked_strong": "Stocked items:",
-    "stocked_text": "3–5 business days within Peninsular Malaysia; 5–10 business days to East Malaysia.",
+    "stocked_text": "3–5 business days within Peninsular Malaysia; delivery schedules to Singapore are coordinated by our sales team.",
     "mto_strong": "Made-to-order items:",
     "mto_text": "6–10 weeks depending on the collection and finish. The lead time for each product is shown on its detail page.",
     "custom_strong": "Custom orders:",
     "custom_text": "Quoted individually at the time of order.",
-    "rates_title": "Shipping Rates",
-    "rates_intro": "Flat-rate shipping is calculated at checkout based on state and order size:",
-    "rate_peninsular": "Peninsular Malaysia: RM 150 per shipment.",
-    "rate_east": "Sabah and Sarawak: RM 250 per shipment.",
-    "rate_free": "Orders above RM 2,000 ship free within Peninsular Malaysia.",
-    "rates_note": "Rates are reviewed quarterly. Confirm at checkout before placing your order.",
+    "rates_title": "Shipping Quotes",
+    "rates_intro": "Shipping fees for Peninsular Malaysia and Singapore depend on your delivery location, order size, and access requirements rather than a flat rate.",
+    "rates_contact_prefix": "Please",
+    "rates_contact_link": "contact our sales team",
+    "rates_contact_suffix": "or email sales@lottenfurniture.com with your items and delivery address for a shipping quote.",
+    "rates_note": "Delivery fees are confirmed with you in writing before your order is scheduled for dispatch.",
     "track_title": "Track Your Order",
     "track_prefix": "Once your order ships we'll send a tracking link by email. Having trouble?",
     "track_link": "Contact the Lotten team",
     "track_suffix": "and we'll sort it out."
   },
   "returns": {
-    "meta_title": "Returns & Exchanges",
-    "meta_description": "Lotten's 30-day return policy for undamaged items, and the conditions for made-to-order pieces.",
+    "meta_title": "30-Day Returns & Exchanges Policy",
+    "meta_description": "Read Lotten's 30-day return and exchange policy for undamaged stock furniture, refund timelines, and conditions for made-to-order oak pieces.",
     "title": "Returns & Exchanges",
     "subtitle": "We want you to live with your furniture — not just look at it. If a piece doesn't work in your space, you have 30 days from delivery to return it.",
     "eligibility_title": "Eligibility",
@@ -280,7 +280,7 @@
     "view_all_collection": "View All {name} →",
     "carousel_pages_aria": "Carousel pages",
     "go_to_page_aria": "Go to page {page}",
-    "products_page_title": "All Products",
+    "products_page_title": "All Malaysian Oak Furniture Products",
     "products_page_meta_desc": "Browse our complete collection of premium Malaysian Oak furniture — TV cabinets, sideboards, dining tables, desks, and more.",
     "products_page_subtitle": "Discover our complete range of premium Malaysian Oak furniture, handcrafted for modern living spaces.",
     "showing_in_collection": "Showing {count, plural, =1 {1 product} other {# products}} in {collection}",
@@ -313,8 +313,8 @@
     "clear_all": "Clear all"
   },
   "collection": {
-    "meta_title": "Collections",
-    "meta_description": "Explore our curated furniture collections, each with their own design philosophy and finish options.",
+    "meta_title": "Curated Malaysian Oak Collections",
+    "meta_description": "Explore our curated Malaysian Oak furniture collections across NestHouZ, NestNordic, and Luooma, each with distinct finishes and forms.",
     "meta_not_found": "Collection Not Found",
     "meta_collection_title": "{name} Collection",
     "badge": "Curated Collections",
@@ -349,7 +349,7 @@
     "view_collection_aria": "View {name} collection"
   },
   "blog": {
-    "meta_title": "Blog - Lotten",
+    "meta_title": "Malaysian Oak Furniture Journal & Blog",
     "meta_description": "Latest news, trends, and inspiration from Lotten. Discover Malaysian Oak furniture insights, styling tips, and design trends.",
     "not_found": "Post Not Found",
     "badge": "Journal",
@@ -368,7 +368,7 @@
     "all_blog_posts": "All Blog Posts"
   },
   "guide": {
-    "meta_title": "Care Guides - Lotten",
+    "meta_title": "Malaysian Oak Furniture Care Guides",
     "meta_description": "Comprehensive care guides for your Malaysian Oak furniture. Learn how to maintain, clean, and protect your investment.",
     "not_found": "Guide Not Found",
     "badge": "Care Guides",
@@ -397,7 +397,7 @@
     "share": "Share"
   },
   "lookbook": {
-    "meta_title": "Lookbooks - Lotten",
+    "meta_title": "Malaysian Oak Room Lookbooks & Styling",
     "meta_description": "Curated room inspiration and shoppable lookbooks. Discover styled spaces featuring our Malaysian Oak furniture collections.",
     "not_found": "Lookbook Not Found",
     "badge": "Editorial Lookbooks",
@@ -437,8 +437,8 @@
     "product_fallback": "Product {id}"
   },
   "search": {
-    "meta_title": "Search Products",
-    "meta_description": "Search and filter Lotten's curated Malaysian Oak furniture collection",
+    "meta_title": "Search Malaysian Oak Furniture",
+    "meta_description": "Search and filter Lotten's curated Malaysian Oak furniture catalog by collection, category, finish, and price for your home.",
     "loading": "Loading search...",
     "placeholder": "Search furniture... (e.g., \"tv cabinet\", \"oak dining table\")",
     "button": "Search",

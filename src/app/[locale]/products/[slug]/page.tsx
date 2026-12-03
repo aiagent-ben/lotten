@@ -7,7 +7,13 @@ import {
   getCollectionById,
   getBrandById,
 } from '@/lib/data/products';
-import { buildLocaleAlternates } from '@/lib/i18n/seo';
+import {
+  DEFAULT_OG_IMAGE,
+  buildLocaleAlternates,
+  buildLocaleOpenGraph,
+  formatMetaDescription,
+  formatMetaTitle,
+} from '@/lib/i18n/seo';
 import { locales, type Locale } from '@/i18n/routing';
 import ProductDetailClient from './ProductDetailClient';
 
@@ -20,8 +26,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!locales.includes(locale as Locale)) return {};
   setRequestLocale(locale);
 
-  const [t, product] = await Promise.all([
+  const [t, tMeta, product] = await Promise.all([
     getTranslations({ locale, namespace: 'product' }),
+    getTranslations({ locale, namespace: 'metadata' }),
     getProductBySlug(slug, locale),
   ]);
 
@@ -33,28 +40,40 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const collection = product.collection_id ? await getCollectionById(product.collection_id, locale) : null;
   const brand = collection?.brand_id ? await getBrandById(collection.brand_id, locale) : null;
+  const title = formatMetaTitle(product.name);
+  const description = formatMetaDescription(
+    product.short_description || product.description,
+    tMeta('site_description'),
+    { locale }
+  );
+  const ogImages =
+    product.product_images?.map((img) => ({
+      url: img.url,
+      width: img.width || 1200,
+      height: img.height || 630,
+      alt: img.alt_text || title,
+    })) || [];
+  const twitterImages =
+    ogImages.length > 0 ? ogImages.map((img) => img.url) : [DEFAULT_OG_IMAGE.url];
 
   return {
-    title: product.name,
-    description: product.short_description || product.description?.slice(0, 160),
+    title,
+    description,
     keywords: [product.name, collection?.name, brand?.name || 'Lotten', 'Malaysian Oak', 'furniture'].filter(Boolean) as string[],
     alternates: buildLocaleAlternates(locale, `/products/${slug}`),
-    openGraph: {
-      title: product.name,
-      description: product.short_description || product.description?.slice(0, 160) || '',
+    openGraph: buildLocaleOpenGraph({
+      locale,
+      pathname: `/products/${slug}`,
+      title,
+      description,
       type: 'website',
-      images: product.product_images?.map((img) => ({
-        url: img.url,
-        width: img.width || 1200,
-        height: img.height || 630,
-        alt: img.alt_text || product.name,
-      })) || [],
-    },
+      images: ogImages,
+    }),
     twitter: {
       card: 'summary_large_image',
-      title: product.name,
-      description: product.short_description || product.description?.slice(0, 160) || '',
-      images: product.product_images?.map((img) => img.url) || [],
+      title,
+      description,
+      images: twitterImages,
     },
     other: {
       'product:price:amount': product.price_usd.toString(),

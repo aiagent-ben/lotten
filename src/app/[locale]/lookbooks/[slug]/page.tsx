@@ -6,7 +6,13 @@ import { Link } from '@/i18n/navigation';
 import { getContentBySlug, getStaticParamsForType, compileContentMDX, incrementViewCount } from '@/lib/data/content';
 import { getProductById, getProductBySlug, formatPrice } from '@/lib/data/products';
 import { getDateFnsLocale, toTermKey } from '@/lib/i18n/localize';
-import { buildLocaleAlternates } from '@/lib/i18n/seo';
+import {
+  DEFAULT_OG_IMAGE,
+  buildLocaleAlternates,
+  buildLocaleOpenGraph,
+  formatMetaDescription,
+  formatMetaTitle,
+} from '@/lib/i18n/seo';
 import { locales, type Locale } from '@/i18n/routing';
 import { format } from 'date-fns';
 import { ChevronLeft, Calendar, MapPin, Tag, ShoppingBag, ArrowRight, Grid } from 'lucide-react';
@@ -32,8 +38,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!locales.includes(locale as Locale)) return {};
   setRequestLocale(locale);
 
-  const [t, content] = await Promise.all([
+  const [t, tMeta, content] = await Promise.all([
     getTranslations({ locale, namespace: 'lookbook' }),
+    getTranslations({ locale, namespace: 'metadata' }),
     getContentBySlug(slug, 'lookbook', locale),
   ]);
 
@@ -41,22 +48,32 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: t('not_found') };
   }
 
+  const title = formatMetaTitle(content.meta_title || content.title);
+  const description = formatMetaDescription(
+    content.meta_description || content.excerpt,
+    tMeta('site_description'),
+    { locale }
+  );
+  const imageUrl = content.og_image_url || content.featured_image_url;
+
   return {
-    title: content.meta_title || content.title,
-    description: content.meta_description || content.excerpt || undefined,
+    title,
+    description,
     alternates: buildLocaleAlternates(locale, `/lookbooks/${slug}`),
-    openGraph: {
-      title: content.meta_title || content.title,
-      description: content.meta_description || content.excerpt || undefined,
+    openGraph: buildLocaleOpenGraph({
+      locale,
+      pathname: `/lookbooks/${slug}`,
+      title,
+      description,
       type: 'article',
       publishedTime: content.published_at || undefined,
-      images: content.og_image_url || content.featured_image_url ? [{ url: content.og_image_url || content.featured_image_url || '' }] : [],
-    },
+      images: imageUrl ? [{ url: imageUrl, alt: title }] : [],
+    }),
     twitter: {
       card: 'summary_large_image',
-      title: content.meta_title || content.title,
-      description: content.meta_description || content.excerpt || undefined,
-      images: content.og_image_url || content.featured_image_url ? [content.og_image_url || content.featured_image_url!] : undefined,
+      title,
+      description,
+      images: [imageUrl || DEFAULT_OG_IMAGE.url],
     },
   };
 }

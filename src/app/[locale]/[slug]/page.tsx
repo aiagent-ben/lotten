@@ -4,7 +4,13 @@ import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getContentBySlug, getStaticParamsForType, compileContentMDX } from '@/lib/data/content';
-import { buildLocaleAlternates } from '@/lib/i18n/seo';
+import {
+  DEFAULT_OG_IMAGE,
+  buildLocaleAlternates,
+  buildLocaleOpenGraph,
+  formatMetaDescription,
+  formatMetaTitle,
+} from '@/lib/i18n/seo';
 import { locales, type Locale } from '@/i18n/routing';
 import { ChevronLeft } from 'lucide-react';
 
@@ -28,8 +34,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!locales.includes(locale as Locale)) return {};
   setRequestLocale(locale);
 
-  const [tCommon, content] = await Promise.all([
+  const [tCommon, tMeta, content] = await Promise.all([
     getTranslations({ locale, namespace: 'common' }),
+    getTranslations({ locale, namespace: 'metadata' }),
     getContentBySlug(slug, 'page', locale),
   ]);
 
@@ -37,21 +44,31 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: tCommon('not_found') };
   }
 
+  const title = formatMetaTitle(content.meta_title || content.title);
+  const description = formatMetaDescription(
+    content.meta_description || content.excerpt,
+    tMeta('site_description'),
+    { locale }
+  );
+  const imageUrl = content.og_image_url || content.featured_image_url;
+
   return {
-    title: content.meta_title || content.title,
-    description: content.meta_description || content.excerpt || undefined,
+    title,
+    description,
     alternates: buildLocaleAlternates(locale, `/${slug}`),
-    openGraph: {
-      title: content.meta_title || content.title,
-      description: content.meta_description || content.excerpt || undefined,
+    openGraph: buildLocaleOpenGraph({
+      locale,
+      pathname: `/${slug}`,
+      title,
+      description,
       type: 'website',
-      images: content.og_image_url || content.featured_image_url ? [{ url: content.og_image_url || content.featured_image_url || '' }] : [],
-    },
+      images: imageUrl ? [{ url: imageUrl, alt: title }] : [],
+    }),
     twitter: {
       card: 'summary_large_image',
-      title: content.meta_title || content.title,
-      description: content.meta_description || content.excerpt || undefined,
-      images: content.og_image_url || content.featured_image_url ? [content.og_image_url || content.featured_image_url!] : undefined,
+      title,
+      description,
+      images: [imageUrl || DEFAULT_OG_IMAGE.url],
     },
   };
 }

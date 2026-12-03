@@ -8,8 +8,13 @@ import { LocaleProvider } from '@/components/LocaleProvider';
 import { locales, type Locale } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import { interSans, cormorantDisplay } from '@/lib/fonts';
-import { toHtmlLang, toOgLocale } from '@/lib/i18n/localize';
-import { buildLocaleUrl, getSiteUrl } from '@/lib/i18n/seo';
+import { toHtmlLang } from '@/lib/i18n/localize';
+import {
+  buildLocaleOpenGraph,
+  formatMetaDescription,
+  formatMetaTitle,
+  getSiteUrl,
+} from '@/lib/i18n/seo';
 
 const CLIENT_NAMESPACES = [
   'nav',
@@ -42,8 +47,8 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
 
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'metadata' });
-  const title = t('site_title');
-  const description = t('site_description');
+  const title = formatMetaTitle(t('site_title'), { includeTemplateSuffix: false });
+  const description = formatMetaDescription(t('site_description'), undefined, { locale });
 
   return {
     metadataBase: new URL(getSiteUrl()),
@@ -60,11 +65,9 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
       index: true,
       follow: true,
     },
-    openGraph: {
-      type: 'website',
-      locale: toOgLocale(locale),
-      url: buildLocaleUrl(locale),
-      siteName: 'Lotten',
+    openGraph: buildLocaleOpenGraph({
+      locale,
+      pathname: '',
       title,
       description,
       images: [
@@ -75,7 +78,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
           alt: t('og_image_alt'),
         },
       ],
-    },
+    }),
     twitter: {
       card: 'summary_large_image',
       title,

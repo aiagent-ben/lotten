@@ -1,7 +1,15 @@
 import type { Metadata } from 'next';
 import { locales } from '@/i18n/routing';
+import { toOgLocale } from '@/lib/i18n/localize';
 
 export const DEFAULT_SITE_URL = 'https://www.lottenfurniture.com';
+
+export const DEFAULT_OG_IMAGE = {
+  url: '/hero-furniture.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Lotten — Curated Malaysian Oak Furniture',
+} as const;
 
 export const HREFLANG_MAP: Record<string, string> = {
   en: 'en',
@@ -64,5 +72,118 @@ export function buildLocaleAlternates(
   return {
     canonical: buildLocaleUrl(locale, pathname),
     languages: buildHreflangLanguages(pathname),
+  };
+}
+
+function stripHtmlAndNormalize(text: string): string {
+  return text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function truncateAtBoundary(text: string, maxLength: number, useWordBoundary: boolean): string {
+  if (text.length <= maxLength) {
+    return text;
+  }
+
+  const sliceLimit = Math.max(1, maxLength - 1);
+  let cut = sliceLimit;
+  if (useWordBoundary) {
+    const lastSpace = text.lastIndexOf(' ', sliceLimit);
+    if (lastSpace >= Math.floor(maxLength * 0.6)) {
+      cut = lastSpace;
+    }
+  }
+
+  const trimmed = text.slice(0, cut).replace(/[,;:\-–—|、，\s]+$/u, '').trimEnd();
+  return `${trimmed || text.slice(0, sliceLimit)}…`;
+}
+
+/**
+ * Normalize a page title so it fits search result limits (reserving space for ` | Lotten` by default).
+ */
+export function formatMetaTitle(
+  rawTitle: string,
+  opts?: { maxLength?: number; includeTemplateSuffix?: boolean }
+): string {
+  const includeTemplateSuffix = opts?.includeTemplateSuffix ?? true;
+  const maxLength = opts?.maxLength ?? (includeTemplateSuffix ? 51 : 60);
+  const normalized = stripHtmlAndNormalize(rawTitle);
+  return truncateAtBoundary(normalized, maxLength, !/[\u4e00-\u9fff]/.test(normalized));
+}
+
+/**
+ * Normalize a meta description, enriching short/missing descriptions with a fallback and capping length.
+ */
+export function formatMetaDescription(
+  rawDescription: string | null | undefined,
+  fallback?: string,
+  opts?: { locale?: string; maxLength?: number }
+): string {
+  const isZh = opts?.locale === 'zh';
+  const maxLength = opts?.maxLength ?? (isZh ? 75 : 155);
+  const minLength = isZh ? 35 : 80;
+
+  const primary = rawDescription ? stripHtmlAndNormalize(rawDescription) : '';
+  const cleanFallback = fallback ? stripHtmlAndNormalize(fallback) : '';
+
+  let combined = primary || cleanFallback;
+  if (primary && primary.length < minLength && cleanFallback && !primary.includes(cleanFallback)) {
+    if (isZh) {
+      const separator = /[。！？.!?]$/.test(primary) ? '' : '。';
+      combined = `${primary}${separator}${cleanFallback}`;
+    } else {
+      const separator = /[.!?。！？]$/.test(primary) ? ' ' : '. ';
+      combined = `${primary}${separator}${cleanFallback}`;
+    }
+  }
+
+  return truncateAtBoundary(combined, maxLength, !isZh);
+}
+
+export interface LocaleOpenGraphImage {
+  url: string;
+  width?: number;
+  height?: number;
+  alt?: string;
+}
+
+export interface LocaleOpenGraphOptions {
+  locale: string;
+  pathname?: string;
+  title: string;
+  description?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  images?: LocaleOpenGraphImage[];
+}
+
+/**
+ * Build complete Open Graph metadata whose `url` always matches `alternates.canonical`.
+ */
+export function buildLocaleOpenGraph(
+  options: LocaleOpenGraphOptions
+): NonNullable<Metadata['openGraph']> {
+  const validImages = (options.images ?? []).filter(
+    (img) => typeof img.url === 'string' && img.url.trim().length > 0
+  );
+
+  const images =
+    validImages.length > 0
+      ? validImages
+      : [
+          {
+            ...DEFAULT_OG_IMAGE,
+            alt: options.title || DEFAULT_OG_IMAGE.alt,
+          },
+        ];
+
+  return {
+    type: options.type ?? 'website',
+    locale: toOgLocale(options.locale),
+    url: buildLocaleUrl(options.locale, options.pathname),
+    siteName: 'Lotten',
+    title: options.title,
+    description: options.description,
+    ...(options.publishedTime ? { publishedTime: options.publishedTime } : {}),
+    images,
   };
 }

@@ -11,7 +11,13 @@ import {
   getBrandById,
 } from '@/lib/data/products';
 import { toTermKey } from '@/lib/i18n/localize';
-import { buildLocaleAlternates } from '@/lib/i18n/seo';
+import {
+  DEFAULT_OG_IMAGE,
+  buildLocaleAlternates,
+  buildLocaleOpenGraph,
+  formatMetaDescription,
+  formatMetaTitle,
+} from '@/lib/i18n/seo';
 import { locales, type Locale } from '@/i18n/routing';
 
 interface Props {
@@ -23,8 +29,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!locales.includes(locale as Locale)) return {};
   setRequestLocale(locale);
 
-  const [t, collection] = await Promise.all([
+  const [t, tMeta, collection] = await Promise.all([
     getTranslations({ locale, namespace: 'collection' }),
+    getTranslations({ locale, namespace: 'metadata' }),
     getCollectionBySlug(slug, locale),
   ]);
 
@@ -35,26 +42,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const brand = await getBrandById(collection.brand_id, locale);
-  const title = t('meta_collection_title', { name: collection.name });
+  const title = formatMetaTitle(t('meta_collection_title', { name: collection.name }));
+  const description = formatMetaDescription(
+    collection.description,
+    tMeta('site_description'),
+    { locale }
+  );
+  const ogTitle = `${title} | ${brand?.name || 'Lotten'}`;
+  const ogImages = collection.hero_image_url
+    ? [{ url: collection.hero_image_url, width: 1200, height: 630, alt: title }]
+    : [];
 
   return {
     title,
-    description: collection.description ?? undefined,
+    description,
     keywords: [collection.name, brand?.name || 'Lotten', 'Malaysian Oak', 'furniture', 'collection'].filter(Boolean) as string[],
     alternates: buildLocaleAlternates(locale, `/collections/${slug}`),
-    openGraph: {
-      title: `${title} | ${brand?.name || 'Lotten'}`,
-      description: collection.description ?? undefined,
+    openGraph: buildLocaleOpenGraph({
+      locale,
+      pathname: `/collections/${slug}`,
+      title: ogTitle,
+      description,
       type: 'website',
-      images: collection.hero_image_url
-        ? [{ url: collection.hero_image_url, width: 1200, height: 630, alt: title }]
-        : [],
-    },
+      images: ogImages,
+    }),
     twitter: {
       card: 'summary_large_image',
       title,
-      description: collection.description ?? undefined,
-      images: collection.hero_image_url ? [collection.hero_image_url] : [],
+      description,
+      images: collection.hero_image_url ? [collection.hero_image_url] : [DEFAULT_OG_IMAGE.url],
     },
   };
 }

@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { usePathname, useRouter } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import { locales } from '@/i18n/routing';
 
 const localeLabels: Record<string, { label: string; flag: string }> = {
@@ -15,11 +15,14 @@ const localeLabels: Record<string, { label: string; flag: string }> = {
 export function LocaleSwitcher() {
   const t = useTranslations('localeSwitcher');
   const currentLocale = useLocale();
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+
+  const targetHref = searchParams?.toString()
+    ? { pathname, query: Object.fromEntries(searchParams.entries()) }
+    : pathname;
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -39,13 +42,6 @@ export function LocaleSwitcher() {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
-
-  const handleLocaleChange = (locale: string) => {
-    setOpen(false);
-    const query = searchParams?.toString();
-    const target = query ? `${pathname}?${query}` : pathname;
-    router.replace(target, { locale });
-  };
 
   return (
     <div className="relative" ref={ref}>
@@ -71,31 +67,33 @@ export function LocaleSwitcher() {
         </svg>
       </button>
 
-      {open && (
-        <div
-          className="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50"
-          role="listbox"
-          aria-label={t('select_language')}
-        >
-          {locales.map((locale) => (
-            <button
-              key={locale}
-              type="button"
-              onClick={() => handleLocaleChange(locale)}
-              role="option"
-              aria-selected={locale === currentLocale}
-              className={`w-full text-left px-4 py-2 text-sm transition-colors ${
-                locale === currentLocale
-                  ? 'bg-amber-50 text-amber-700 font-medium'
-                  : 'text-gray-700 hover:bg-gray-50'
-              }`}
-            >
-              <span className="mr-2">{localeLabels[locale]?.flag}</span>
-              {localeLabels[locale]?.label}
-            </button>
-          ))}
-        </div>
-      )}
+      <div
+        className={`absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50 ${
+          open ? 'block' : 'hidden'
+        }`}
+        role="listbox"
+        aria-label={t('select_language')}
+        aria-hidden={!open}
+      >
+        {locales.map((locale) => (
+          <Link
+            key={locale}
+            href={targetHref}
+            locale={locale}
+            onClick={() => setOpen(false)}
+            role="option"
+            aria-selected={locale === currentLocale}
+            className={`block w-full text-left px-4 py-2 text-sm transition-colors ${
+              locale === currentLocale
+                ? 'bg-amber-50 text-amber-700 font-medium'
+                : 'text-gray-700 hover:bg-gray-50'
+            }`}
+          >
+            <span className="mr-2">{localeLabels[locale]?.flag}</span>
+            {localeLabels[locale]?.label}
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }
