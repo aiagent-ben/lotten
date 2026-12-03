@@ -12,6 +12,10 @@ interface Props {
 export const metadata: Metadata = {
   title: 'ALFORD COUNTER TABLE 1802 (SOLID) | Lotten',
   description: 'Alford Counter Table is a high-profile furniture piece designed to add both functional versatility and organic warmth to modern kitchens or social dining spaces.',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export async function generateStaticParams() {

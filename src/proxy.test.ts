@@ -37,9 +37,13 @@ function mockSupabase(opts: {
 
 // The module caches maintenance-mode settings at module scope, so each test
 // gets a fresh import to avoid state leaking between cases.
-async function loadProxy() {
+async function loadProxyModule() {
   vi.resetModules();
-  const mod = await import('./proxy');
+  return import('./proxy');
+}
+
+async function loadProxy() {
+  const mod = await loadProxyModule();
   return mod.proxy;
 }
 
@@ -143,6 +147,45 @@ describe('proxy - api routes', () => {
 describe('proxy - locale handling', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it('redirects root / directly to /en without a trailing slash', async () => {
+    mockSupabase({ user: null, settings: null });
+    const proxy = await loadProxy();
+
+    const res = await proxy(makeRequest('/'));
+
+    const location = new URL(res.headers.get('location')!);
+    expect(location.pathname).toBe('/en');
+  });
+
+  it('redirects root / with query string directly to /en preserving query params', async () => {
+    mockSupabase({ user: null, settings: null });
+    const proxy = await loadProxy();
+
+    const res = await proxy(makeRequest('/?utm_source=test'));
+
+    const location = new URL(res.headers.get('location')!);
+    expect(location.pathname).toBe('/en');
+    expect(location.search).toBe('?utm_source=test');
+  });
+
+  it('passes /sitemap.xml and /robots.txt through without locale redirect and excludes them in matcher', async () => {
+    mockSupabase({ user: null, settings: null });
+    const { proxy, config } = await loadProxyModule();
+
+    for (const path of ['/sitemap.xml', '/robots.txt']) {
+      const res = await proxy(makeRequest(path));
+      expect(res.headers.get('location')).toBeNull();
+      expect(res.headers.get('x-middleware-next')).toBe('1');
+    }
+
+    const catchAllPattern = config.matcher[2];
+    const innerRegex = catchAllPattern.slice(1); // strip leading '/'
+    const matcherRegex = new RegExp(`^/${innerRegex}$`);
+    expect(matcherRegex.test('/sitemap.xml')).toBe(false);
+    expect(matcherRegex.test('/robots.txt')).toBe(false);
+    expect(matcherRegex.test('/en/products')).toBe(true);
   });
 
   it('redirects a bare path to the default locale', async () => {

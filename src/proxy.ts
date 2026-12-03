@@ -70,6 +70,10 @@ async function handleAdminAuth(request: NextRequest, pathname: string) {
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
+  if (pathname === '/sitemap.xml' || pathname === '/robots.txt') {
+    return NextResponse.next();
+  }
+
   if (pathname.startsWith('/admin') || pathname.startsWith('/api/')) {
     return handleAdminAuth(request, pathname);
   }
@@ -81,8 +85,9 @@ export async function proxy(request: NextRequest) {
   if (!matchedLocale) {
     // Redirect to default locale
     const locale = defaultLocale;
+    const targetPath = pathname === '/' ? `/${locale}` : `/${locale}${pathname}`;
     return NextResponse.redirect(
-      new URL(`/${locale}${pathname}${request.nextUrl.search}`, request.url)
+      new URL(`${targetPath}${request.nextUrl.search}`, request.url)
     );
   }
 
@@ -149,6 +154,6 @@ export const config = {
   matcher: [
     '/admin/:path*',
     '/api/:path*',
-    '/((?!_next/static|_next/image|favicon.ico|site.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|webmanifest)$|api/).*)',
+    '/((?!_next/static|_next/image|favicon.ico|site.webmanifest|sitemap.xml|robots.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|webmanifest)$|api/).*)',
   ],
 };

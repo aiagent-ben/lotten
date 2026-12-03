@@ -18,6 +18,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: t('meta_title'),
     description: t('meta_description'),
+    robots: {
+      index: false,
+      follow: true,
+    },
     alternates: buildLocaleAlternates(locale, '/search'),
   };
 }

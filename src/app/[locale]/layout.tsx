@@ -9,6 +9,7 @@ import { locales, type Locale } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import { interSans, cormorantDisplay } from '@/lib/fonts';
 import { toHtmlLang, toOgLocale } from '@/lib/i18n/localize';
+import { buildLocaleUrl, getSiteUrl } from '@/lib/i18n/seo';
 
 const CLIENT_NAMESPACES = [
   'nav',
@@ -45,6 +46,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
   const description = t('site_description');
 
   return {
+    metadataBase: new URL(getSiteUrl()),
     title: {
       default: title,
       template: '%s | Lotten',
@@ -61,7 +63,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     openGraph: {
       type: 'website',
       locale: toOgLocale(locale),
-      url: 'https://lotten.com',
+      url: buildLocaleUrl(locale),
       siteName: 'Lotten',
       title,
       description,
