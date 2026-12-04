@@ -82,9 +82,8 @@ export default async function LookbookPage({ params }: PageProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const [t, tProduct, content] = await Promise.all([
+  const [t, content] = await Promise.all([
     getTranslations({ locale, namespace: 'lookbook' }),
-    getTranslations({ locale, namespace: 'product' }),
     getContentBySlug(slug, 'lookbook', locale),
   ]);
 
@@ -220,9 +219,9 @@ export default async function LookbookPage({ params }: PageProps) {
                   <p className="font-serif font-medium text-stone-900 group-hover:text-amber-800 transition-colors line-clamp-1">
                     {product ? product.name : t('product_fallback', { id: idOrSlug.slice(-6) })}
                   </p>
-                  {product && (
+                  {product && Number(product.price_usd) > 0 && (
                     <p className="text-sm font-medium text-stone-600 mt-1">
-                      {formatPrice(product.price_usd, locale, tProduct('contact_for_price'))}
+                      {formatPrice(product.price_usd, locale)}
                     </p>
                   )}
                 </div>

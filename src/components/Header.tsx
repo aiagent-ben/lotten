@@ -42,7 +42,7 @@ export function Header() {
 
           {/* Right side: Locale switcher */}
           <div className="flex items-center space-x-4">
-            <Suspense fallback={<div className="w-[160px] h-[38px] rounded-lg border border-gray-200 bg-gray-50" />}>
+            <Suspense fallback={<div className="w-[72px] h-8 rounded-md bg-stone-100/70 dark:bg-stone-800/70" />}>
               <LocaleSwitcher />
             </Suspense>
           </div>

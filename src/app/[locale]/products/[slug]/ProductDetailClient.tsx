@@ -326,9 +326,11 @@ export default function ProductDetailClient({
                 <p className="text-sm text-stone-500 font-mono">{t('article_no', { no: product.article_no })}</p>
 
                 <div className="flex items-baseline gap-4">
-                  <span className="text-3xl font-bold text-stone-900 tabular-nums">
-                    {formatPrice(product.price_usd, locale, t('contact_for_price'))}
-                  </span>
+                  {Number(product.price_usd) > 0 && (
+                    <span className="text-3xl font-bold text-stone-900 tabular-nums">
+                      {formatPrice(product.price_usd, locale)}
+                    </span>
+                  )}
                   {product.stock_available > 0 ? (
                     <span className="badge-success text-sm px-3 py-1">{t('in_stock')}</span>
                   ) : (
@@ -699,9 +701,11 @@ export default function ProductDetailClient({
                 )}
               </div>
             )}
+          </div>
+        </section>
 
-            {/* Related Products */}
-            {relatedProducts.length > 0 && (
+        {/* Related Products */}
+        {relatedProducts.length > 0 && (
               <section className="py-16">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                   <div className="flex items-center justify-between mb-8">
@@ -744,12 +748,14 @@ export default function ProductDetailClient({
                             <p className="caption text-amber-800 font-medium mb-1">
                               {collection?.name || t('collection_fallback')}
                             </p>
-                            <h3 className="product-card-title font-semibold text-stone-900 mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+                            <h3 className="product-card-title font-semibold text-stone-900 line-clamp-2 group-hover:text-primary transition-colors">
                               {related.name}
                             </h3>
-                            <p className="product-card-price text-lg font-bold text-stone-900 tabular-nums">
-                              {formatPrice(related.price_usd, locale, t('contact_for_price'))}
-                            </p>
+                            {Number(related.price_usd) > 0 && (
+                              <p className="product-card-price text-lg font-bold text-stone-900 tabular-nums mt-2">
+                                {formatPrice(related.price_usd, locale)}
+                              </p>
+                            )}
                           </div>
                         </Link>
                       );
@@ -759,14 +765,8 @@ export default function ProductDetailClient({
               </section>
             )}
 
-            {/* Recently Viewed */}
-            <section className="py-16">
-              <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <RecentlyViewedCarousel products={filteredRecentlyViewed} />
-              </div>
-            </section>
-          </div>
-        </section>
+        {/* Recently Viewed */}
+        <RecentlyViewedCarousel products={filteredRecentlyViewed} />
       </main>
     </div>
   );

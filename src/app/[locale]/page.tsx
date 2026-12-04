@@ -326,14 +326,16 @@ export default async function HomePage({ params }: PageProps) {
                     <p className="text-xs font-medium text-amber-800 uppercase tracking-wide mb-1">
                       {collectionLabel}
                     </p>
-                    <h3 className="font-medium text-stone-900 mb-1.5 line-clamp-1 group-hover:text-primary transition-colors">
+                    <h3 className="font-medium text-stone-900 line-clamp-1 group-hover:text-primary transition-colors">
                       {product.name}
                     </h3>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-2xl font-bold text-stone-900 tabular-nums">
-                        {formatPrice(product.price_usd, 'MYR', locale)}
-                      </span>
-                    </div>
+                    {Number(product.price_usd) > 0 && (
+                      <div className="flex items-baseline gap-2 mt-1.5">
+                        <span className="text-2xl font-bold text-stone-900 tabular-nums">
+                          {formatPrice(product.price_usd, 'MYR', locale)}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </Link>
               );

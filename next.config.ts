@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
       },
     ],
     formats: ['image/avif', 'image/webp'],
+    qualities: [75, 90],
   },
   // Turbopack config - empty to disable error
   turbopack: {},

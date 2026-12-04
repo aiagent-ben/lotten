@@ -76,8 +76,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: twitterImages,
     },
     other: {
-      'product:price:amount': product.price_usd.toString(),
-      'product:price:currency': 'MYR',
+      ...(Number(product.price_usd) > 0
+        ? {
+            'product:price:amount': product.price_usd.toString(),
+            'product:price:currency': 'MYR',
+          }
+        : {}),
       'product:brand': collection?.name || brand?.name || 'Lotten',
       'product:availability': product.stock_available > 0 ? 'in stock' : 'out of stock',
     },

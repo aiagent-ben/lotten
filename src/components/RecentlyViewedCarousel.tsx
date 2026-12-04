@@ -133,7 +133,6 @@ export function RecentlyViewedCarousel({
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
-                        quality={85}
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
@@ -163,14 +162,14 @@ export function RecentlyViewedCarousel({
                     <p className="caption text-amber-700 font-medium mb-1">
                       {localizedCollectionName}
                     </p>
-                    <h3 className="product-card-title font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-amber-700 transition-colors">
+                    <h3 className="product-card-title font-semibold text-gray-900 line-clamp-2 group-hover:text-amber-700 transition-colors">
                       {localizedName}
                     </h3>
-                    <p className="product-card-price text-lg font-bold text-gray-900">
-                      {product.price_usd > 0
-                        ? formatPrice(product.price_usd, "MYR", locale)
-                        : t("contact_for_price")}
-                    </p>
+                    {Number(product.price_usd) > 0 && (
+                      <p className="product-card-price text-lg font-bold text-gray-900 mt-2">
+                        {formatPrice(product.price_usd, "MYR", locale)}
+                      </p>
+                    )}
                   </div>
                 </Link>
               </article>

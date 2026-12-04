@@ -304,12 +304,14 @@ export default async function CollectionDetailPage({ params }: Props) {
                     </div>
                     <div className="p-4">
                       <p className="caption text-amber-700 font-medium mb-1">{brand?.name}</p>
-                      <h3 className="product-card-title font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-amber-700 transition-colors">
+                      <h3 className="product-card-title font-semibold text-gray-900 line-clamp-2 group-hover:text-amber-700 transition-colors">
                         {product.name}
                       </h3>
-                      <p className="product-card-price text-lg font-bold text-gray-900">
-                        {formatPrice(product.price_usd, locale, tProduct('contact_for_price'))}
-                      </p>
+                      {Number(product.price_usd) > 0 && (
+                        <p className="product-card-price text-lg font-bold text-gray-900 mt-2">
+                          {formatPrice(product.price_usd, locale)}
+                        </p>
+                      )}
                     </div>
                   </Link>
                 );

@@ -555,12 +555,14 @@ function ProductCard({
           <p className="caption text-amber-800 font-medium mb-1 uppercase tracking-wider">
             {product.collection_name}
           </p>
-          <h3 className="product-card-title font-semibold text-stone-900 mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+          <h3 className="product-card-title font-semibold text-stone-900 line-clamp-2 group-hover:text-primary transition-colors">
             {product.name}
           </h3>
-          <p className="product-card-price text-lg font-bold text-stone-900 tabular-nums">
-            {formatPrice(product.price_usd, 'MYR', locale)}
-          </p>
+          {Number(product.price_usd) > 0 && (
+            <p className="product-card-price text-lg font-bold text-stone-900 tabular-nums mt-2">
+              {formatPrice(product.price_usd, 'MYR', locale)}
+            </p>
+          )}
         </div>
       </Link>
     </article>
