@@ -63,34 +63,45 @@ export default async function HomePage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen bg-background font-sans antialiased">
-      {/* Hero Section - Calm Editorial Style */}
-      <section className="relative min-h-[calc(100vh-4rem)] flex items-center">
-        <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url(/hero-furniture.jpg)', filter: 'brightness(0.4)' }} />
-        <div className="absolute inset-0 bg-gradient-to-r from-amber-900/95 via-amber-900/80 to-transparent" />
-        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-          <div className="max-w-3xl animate-slide-up">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-amber-600/20 text-amber-100 text-sm font-medium mb-8 tracking-wide backdrop-blur-sm border border-amber-400/30">
+      {/* Hero Section - Warm Plaster & Quiet Luxury */}
+      <section className="relative min-h-[calc(100vh-4rem)] flex items-center overflow-hidden bg-[#261f1a]">
+        <Image
+          src="/hero-furniture.jpg"
+          alt=""
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover object-[70%_center] lg:object-center"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#1f1914]/65 via-[#1f1914]/25 to-transparent"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+          <div className="max-w-xl animate-slide-up">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-stone-950/25 text-stone-100 text-sm font-medium mb-7 tracking-wide backdrop-blur-sm border border-stone-200/40">
               {t('hero_badge')}
             </span>
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold text-white leading-tight mb-6">
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold text-stone-50 leading-[1.08] tracking-tight mb-6 drop-shadow-[0_2px_12px_rgba(0,0,0,0.22)]">
               {t('hero_title_line1')}<br />{t('hero_title_line2')}
             </h1>
-            <p className="text-lg sm:text-xl text-amber-100/80 mb-10 max-w-2xl leading-relaxed">
+            <p className="text-lg sm:text-xl text-stone-100/90 mb-10 max-w-lg leading-relaxed">
               {t('hero_subtitle')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/products"
-                className="btn btn-primary btn-lg"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#B67A45] hover:bg-[#a06938] text-white font-medium text-base shadow-sm transition-colors"
               >
                 {t('cta_shop')}
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </Link>
               <Link
                 href="/collections"
-                className="btn btn-lg bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm transition-all"
+                className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium text-base border border-white/50 backdrop-blur-sm transition-colors"
               >
                 {t('cta_collections')}
               </Link>
