@@ -153,15 +153,118 @@ export function getCategorySlug(nameOrSlug: string): string | null {
 }
 
 /**
+ * Known catalog spelling typos & abbreviations mapped to canonical `materials.*` keys.
+ */
+export const TERM_KEY_ALIASES: Record<string, string> = {
+  sidebaord_leg: 'sideboard_leg',
+  sidebaord_body: 'sideboard_body',
+  desk_frmae: 'desk_frame',
+  cabinet_sheft: 'cabinet_shelf',
+  malaysan_oak: 'malaysian_oak',
+  tabletop: 'table_top',
+  white_lacquered: 'white_lacquer',
+  mt_blk_epx: 'matt_black_epoxy',
+};
+
+/**
  * Normalize finite material/part/finish strings into snake_case lookup keys for
  * `materials.parts.*`, `materials.materials.*`, and `materials.finishes.*`.
  */
 export function toTermKey(raw: string | null | undefined): string {
   if (!raw) return '';
-  return raw
+  const normalized = raw
     .trim()
     .toLowerCase()
     .replace(/[&/]+/g, '_')
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_+|_+$/g, '');
+  return TERM_KEY_ALIASES[normalized] ?? normalized;
+}
+
+/**
+ * Translate simple, aliased, or slash-delimited composite material/finish terms
+ * (e.g. `WALNUT/3791 CREAM WHITE`, `BLACK/808 GOLD`, `OAK/`, `COCOA\\`).
+ */
+export function translateCompositeTerm(
+  raw: string | null | undefined,
+  lookup: (key: string) => string | null | undefined,
+  fallback = ''
+): string {
+  if (!raw) return fallback;
+
+  const directKey = toTermKey(raw);
+  if (directKey) {
+    const direct = lookup(directKey);
+    if (direct) return direct;
+  }
+
+  if (/[/\\]/.test(raw)) {
+    const segments = raw
+      .split(/[/\\]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (segments.length > 0) {
+      return segments
+        .map((segment) => {
+          const codeMatch = segment.match(/^(\d+)\s+(.+)$/);
+          if (codeMatch) {
+            const [, code, namePart] = codeMatch;
+            const translated = lookup(toTermKey(namePart));
+            return translated ? `${code} ${translated}` : segment;
+          }
+          const translated = lookup(toTermKey(segment));
+          return translated || segment;
+        })
+        .join(' / ');
+    }
+  }
+
+  return raw.replace(/_/g, ' ').replace(/[/\\]+$/g, '').trim() || fallback;
+}
+
+/**
+ * Format standard export packaging codes (`1PC/CTN`, `2PCS/CTN`, `1PC/2CTNS`, `1SET/CTN`)
+ * using ICU dictionary templates, falling back to raw text for custom values.
+ */
+export type PackTypeUnitKey =
+  | 'ratio_template'
+  | 'piece_one'
+  | 'piece_other'
+  | 'set_one'
+  | 'set_other'
+  | 'carton_one'
+  | 'carton_other';
+
+export function formatPackType(
+  raw: string | null | undefined,
+  translate: (
+    key: PackTypeUnitKey,
+    values?: { items: number; itemUnit: string; cartons: number; cartonUnit: string }
+  ) => string
+): string {
+  if (!raw) return '';
+  const trimmed = raw.trim();
+  const match = trimmed.match(/^(\d+)\s*(PC|PCS|SET|SETS)\s*\/\s*(\d*)\s*(CTN|CTNS)$/i);
+  if (!match) return raw;
+
+  const items = Number.parseInt(match[1], 10);
+  const unit = match[2].toUpperCase();
+  const cartons = match[3] ? Number.parseInt(match[3], 10) : 1;
+
+  const itemUnitKey: PackTypeUnitKey = unit.startsWith('SET')
+    ? items === 1
+      ? 'set_one'
+      : 'set_other'
+    : items === 1
+      ? 'piece_one'
+      : 'piece_other';
+  const cartonUnitKey: PackTypeUnitKey = cartons === 1 ? 'carton_one' : 'carton_other';
+
+  return translate('ratio_template', {
+    items,
+    itemUnit: translate(itemUnitKey),
+    cartons,
+    cartonUnit: translate(cartonUnitKey),
+  });
 }

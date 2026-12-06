@@ -400,7 +400,7 @@ export default function EditProductPage() {
                   value={activeLocale === 'en' ? formData.short_description : (activeTranslation.short_description ?? '')}
                   onChange={handleLocalizedTextChange}
                   rows={2}
-                  placeholder={activeLocale === 'en' ? 'Brief description for product cards and listings (max 200 chars)' : formData.short_description || 'Translated short description'}
+                  placeholder={activeLocale === 'en' ? 'Brief description for product cards and listings (recommended ≤ 260 chars)' : formData.short_description || 'Translated short description'}
                   className="input mt-1"
                 />
               </div>

@@ -57,12 +57,19 @@ export default async function ProductsPage({ params: routeParams, searchParams }
   const sortFilter = params.sort || 'featured';
   const perPage = 12;
 
-  const [t, tCommon, productsData, allCollections] = await Promise.all([
+  const [t, tCommon, productsData, enProductsData, allCollections] = await Promise.all([
     getTranslations({ locale, namespace: 'product' }),
     getTranslations({ locale, namespace: 'common' }),
     getAllActiveProducts(locale),
+    locale !== 'en' && categoryFilter && categoryFilter !== 'new' && categoryFilter !== 'bestseller'
+      ? getAllActiveProducts('en')
+      : Promise.resolve(null),
     getCollections(locale),
   ]);
+
+  const enNameById = enProductsData
+    ? new Map(enProductsData.map((p) => [p.id, p.name.toLowerCase()]))
+    : null;
 
   const matchedCollection = collectionFilter
     ? allCollections.find((c) => c.id === collectionFilter || c.slug === collectionFilter) || null
@@ -98,7 +105,8 @@ export default async function ProductsPage({ params: routeParams, searchParams }
       if (inCategories) return true;
 
       const nameLower = p.name.toLowerCase();
-      return searchTerms.some((term) => nameLower.includes(term));
+      const enNameLower = enNameById?.get(p.id) || nameLower;
+      return searchTerms.some((term) => enNameLower.includes(term) || nameLower.includes(term));
     });
   }
 
@@ -224,7 +232,7 @@ export default async function ProductsPage({ params: routeParams, searchParams }
                           {primaryImage ? (
                             <Image
                               src={primaryImage.url}
-                              alt={primaryImage.alt_text || product.name}
+                              alt={locale === 'en' ? (primaryImage.alt_text || product.name) : product.name}
                               fill
                               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
                               className="object-cover transition-transform duration-500 group-hover:scale-105"

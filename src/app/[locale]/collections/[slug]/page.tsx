@@ -10,7 +10,7 @@ import {
   getCollections,
   getBrandById,
 } from '@/lib/data/products';
-import { toTermKey } from '@/lib/i18n/localize';
+import { translateCompositeTerm } from '@/lib/i18n/localize';
 import {
   DEFAULT_OG_IMAGE,
   buildLocaleAlternates,
@@ -116,10 +116,11 @@ export default async function CollectionDetailPage({ params }: Props) {
     .filter((c) => c.is_active && c.id !== collection.id)
     .slice(0, 6);
 
-  const translateFinish = (name: string) => {
-    const key = `finishes.${toTermKey(name)}`;
-    return tMaterials.has(key) ? tMaterials(key) : name;
-  };
+  const translateFinish = (name: string) =>
+    translateCompositeTerm(name, (key) => {
+      const fullKey = `finishes.${key}`;
+      return tMaterials.has(fullKey) ? tMaterials(fullKey) : null;
+    });
 
   return (
     <main className="min-h-screen bg-white">

@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getCollections, getBrands } from '@/lib/data/products';
-import { toTermKey } from '@/lib/i18n/localize';
+import { translateCompositeTerm } from '@/lib/i18n/localize';
 import {
   buildLocaleAlternates,
   buildLocaleOpenGraph,
@@ -65,10 +65,11 @@ export default async function CollectionsPage({ params }: PageProps) {
     }))
     .filter((b) => b.collections.length > 0);
 
-  const translateFinish = (name: string) => {
-    const key = `finishes.${toTermKey(name)}`;
-    return tMaterials.has(key) ? tMaterials(key) : name;
-  };
+  const translateFinish = (name: string) =>
+    translateCompositeTerm(name, (key) => {
+      const fullKey = `finishes.${key}`;
+      return tMaterials.has(fullKey) ? tMaterials(fullKey) : null;
+    });
 
   return (
     <main className="min-h-screen bg-white">

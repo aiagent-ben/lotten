@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  formatPackType,
   getCategorySlug,
   localizeBrand,
   localizeCollection,
@@ -9,6 +10,7 @@ import {
   toHtmlLang,
   toOgLocale,
   toTermKey,
+  translateCompositeTerm,
 } from './localize';
 import type { Brand, Collection, Product } from '@/lib/types/database';
 import type { ContentPost } from '@/lib/data/content';
@@ -29,6 +31,58 @@ describe('i18n locale mapping helpers', () => {
     expect(toTermKey('TABLE TOP')).toBe('table_top');
     expect(toTermKey('Light Tennessee Walnut')).toBe('light_tennessee_walnut');
     expect(toTermKey('MDF + Ash Veneer')).toBe('mdf_ash_veneer');
+    // Typo & abbreviation aliases
+    expect(toTermKey('sidebaord_leg')).toBe('sideboard_leg');
+    expect(toTermKey('sidebaord_body')).toBe('sideboard_body');
+    expect(toTermKey('desk_frmae')).toBe('desk_frame');
+    expect(toTermKey('cabinet_sheft')).toBe('cabinet_shelf');
+    expect(toTermKey('MALAYSAN OAK')).toBe('malaysian_oak');
+    expect(toTermKey('MT BLK EPX')).toBe('matt_black_epoxy');
+    expect(toTermKey('WHITE LACQUERED')).toBe('white_lacquer');
+    expect(toTermKey('tabletop')).toBe('table_top');
+  });
+
+  it('translates slash-delimited composite terms and cleans trailing slashes', () => {
+    const dict: Record<string, string> = {
+      walnut: '胡桃木色',
+      cream_white: '奶白色',
+      black: '黑色',
+      gold: '金色',
+      oak: '橡木色',
+      cocoa: '可可色',
+    };
+    const lookup = (k: string) => dict[k] ?? null;
+
+    expect(translateCompositeTerm('WALNUT/3791 CREAM WHITE', lookup)).toBe('胡桃木色 / 3791 奶白色');
+    expect(translateCompositeTerm('BLACK/808 GOLD', lookup)).toBe('黑色 / 808 金色');
+    expect(translateCompositeTerm('OAK/', lookup)).toBe('橡木色');
+    expect(translateCompositeTerm('COCOA\\', lookup)).toBe('可可色');
+  });
+
+  it('formats standard export pack_type strings via ICU templates', () => {
+    const zhUnits = {
+      piece_one: '件',
+      piece_other: '件',
+      set_one: '套',
+      set_other: '套',
+      carton_one: '箱',
+      carton_other: '箱',
+    };
+    const tr = (
+      key: keyof typeof zhUnits | 'ratio_template',
+      vals?: { items: number; itemUnit: string; cartons: number; cartonUnit: string }
+    ) => {
+      if (key === 'ratio_template' && vals) {
+        return `${vals.items}${vals.itemUnit} / ${vals.cartons}${vals.cartonUnit}`;
+      }
+      return zhUnits[key as keyof typeof zhUnits];
+    };
+
+    expect(formatPackType('1PC/CTN', tr)).toBe('1件 / 1箱');
+    expect(formatPackType('2PCS/CTN', tr)).toBe('2件 / 1箱');
+    expect(formatPackType('1PC/2CTNS', tr)).toBe('1件 / 2箱');
+    expect(formatPackType('1SET/CTN', tr)).toBe('1套 / 1箱');
+    expect(formatPackType('Custom Pallet', tr)).toBe('Custom Pallet');
   });
 });
 

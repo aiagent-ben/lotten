@@ -5,7 +5,7 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { formatPrice, getColorHex } from '@/lib/data/products';
-import { toTermKey } from '@/lib/i18n/localize';
+import { formatPackType, translateCompositeTerm } from '@/lib/i18n/localize';
 import { cn } from '@/lib/utils';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
 import { RecentlyViewedCarousel } from '@/components/RecentlyViewedCarousel';
@@ -81,9 +81,14 @@ export default function ProductDetailClient({
 
   const translateTerm = (group: 'parts' | 'materials' | 'finishes', raw?: string | null, fallback?: string) => {
     if (!raw) return fallback || '';
-    const key = `${group}.${toTermKey(raw)}`;
-    if (tMaterials.has(key)) return tMaterials(key);
-    return raw.replace(/_/g, ' ');
+    return translateCompositeTerm(
+      raw,
+      (key) => {
+        const fullKey = `${group}.${key}`;
+        return tMaterials.has(fullKey) ? tMaterials(fullKey) : null;
+      },
+      fallback || ''
+    );
   };
 
   // Track recently viewed
@@ -169,6 +174,9 @@ export default function ProductDetailClient({
   }, [selectedIndex, scrollThumbnailIntoView]);
 
   const specs = parseSpecifications(product);
+  const localizedPackType = formatPackType(specs.packType, (key, values) =>
+    tMaterials(`pack_types.${key}`, values)
+  );
   const filteredRecentlyViewed = recentlyViewed.filter((p) => p.id !== product.id);
   const selectedImage = allImages[selectedIndex] || allImages[0];
 
@@ -367,7 +375,7 @@ export default function ProductDetailClient({
                   {specs.packType && (
                     <div className="text-center">
                       <p className="caption text-stone-500">{t('packaging')}</p>
-                      <p className="font-medium text-stone-900">{specs.packType}</p>
+                      <p className="font-medium text-stone-900">{localizedPackType}</p>
                     </div>
                   )}
                 </div>
@@ -662,7 +670,9 @@ export default function ProductDetailClient({
                         <div className="bg-white p-5 rounded-xl border border-stone-200/90 shadow-xs">
                           <p className="text-xs font-medium uppercase tracking-wider text-stone-500">{t('packaging_type')}</p>
                           <p className="font-sans font-semibold text-lg text-stone-900 mt-1.5">
-                            {product.pack_type}
+                            {formatPackType(product.pack_type, (key, values) =>
+                              tMaterials(`pack_types.${key}`, values)
+                            )}
                           </p>
                           <p className="text-xs text-stone-400 mt-0.5">{t('standard_export_packing')}</p>
                         </div>

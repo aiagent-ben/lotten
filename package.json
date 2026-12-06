@@ -9,6 +9,11 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "i18n:check": "tsx scripts/check-i18n.ts",
+    "i18n:audit": "tsx src/scripts/i18n-sync.ts audit",
+    "i18n:fix-short-descriptions": "tsx src/scripts/i18n-sync.ts fix-short-descriptions",
+    "i18n:export": "tsx src/scripts/i18n-sync.ts export",
+    "i18n:import": "tsx src/scripts/i18n-sync.ts import",
     "db:seed": "tsx src/scripts/seed-database.ts",
     "db:push": "supabase db push",
     "db:generate": "supabase gen types typescript --project-id $NEXT_PUBLIC_SUPABASE_PROJECT_ID > src/lib/types/database.generated.ts"

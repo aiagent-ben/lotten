@@ -23,6 +23,28 @@ const SHARED_VALUE_ALLOWLIST = new Set([
   'blog.meta_title',
   'search.min',
   'materials.parts.panel',
+  // Proper / trade material & finish names shared verbatim in Malay
+  'materials.materials.okoume',
+  'materials.materials.pu',
+  'materials.materials.pu_bycast',
+  'materials.materials.pvc',
+  'materials.finishes.a',
+  'materials.finishes.b',
+  'materials.finishes.brunette',
+  'materials.finishes.woodstock',
+  'materials.finishes.toffee',
+  'materials.finishes.dijon',
+  'materials.finishes.greymist',
+  'materials.finishes.taupe',
+  'materials.finishes.beige',
+  'materials.finishes.cashmere',
+  'materials.finishes.glacier',
+  'materials.finishes.russet',
+  'materials.finishes.olive',
+  'materials.finishes.jade',
+  'materials.pack_types.ratio_template',
+  'materials.pack_types.set_one',
+  'materials.pack_types.set_other',
 ]);
 
 function flattenEntries(obj: JsonRecord, prefix = ''): Map<string, string> {
