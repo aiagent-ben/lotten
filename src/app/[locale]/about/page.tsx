@@ -58,8 +58,7 @@ export default async function AboutPage({ params }: PageProps) {
         </h1>
 
         <p className="text-lg text-gray-700 leading-relaxed mb-6">{t('p1')}</p>
-        <p className="text-lg text-gray-700 leading-relaxed mb-6">{t('p2')}</p>
-        <p className="text-lg text-gray-700 leading-relaxed mb-12">{t('p3')}</p>
+        <p className="text-lg text-gray-700 leading-relaxed mb-12">{t('p2')}</p>
 
         <section className="border-t border-gray-100 pt-12">
           <h2 className="font-display text-2xl font-semibold text-gray-900 mb-4">
