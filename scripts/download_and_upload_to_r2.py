@@ -33,7 +33,7 @@ R2_ACCOUNT_ID = os.getenv("R2_ACCOUNT_ID")
 R2_ACCESS_KEY_ID = os.getenv("R2_ACCESS_KEY_ID")
 R2_SECRET_ACCESS_KEY = os.getenv("R2_SECRET_ACCESS_KEY")
 R2_BUCKET = os.getenv("R2_BUCKET_NAME", "lotten-images")
-R2_PUBLIC_URL = os.getenv("R2_PUBLIC_URL")  # e.g., https://pub-xxx.r2.dev
+R2_PUBLIC_URL = os.getenv("R2_PUBLIC_URL")  # e.g., https://images.lottenfurniture.com
 
 MAX_CONCURRENT_DOWNLOADS = 10
 MAX_CONCURRENT_UPLOADS = 5

@@ -43,6 +43,7 @@ async function migrateImages() {
   const { data: images, error: imagesError } = await supabase
     .from('product_images')
     .select('id, product_id, url, sort_order, is_primary')
+    .not('url', 'ilike', '%images.lottenfurniture.com%')
     .not('url', 'ilike', '%r2.dev%')
     .not('url', 'ilike', '%r2.cloudflarestorage.com%');
     

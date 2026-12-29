@@ -150,7 +150,7 @@ export default async function HomePage({ params }: PageProps) {
             <Link href="/collections/breda" className="collection-card group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-500 animate-slide-up border border-stone-200">
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
-                  src="https://pub-ce9098702cc5447ab9a26a9e41c7bf1a.r2.dev/products/335048/335048-breda-1-5m-tv-cabinet-109167/0.webp"
+                  src="https://images.lottenfurniture.com/products/335048/335048-breda-1-5m-tv-cabinet-109167/0.webp"
                   alt={t('breda_alt')}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -188,7 +188,7 @@ export default async function HomePage({ params }: PageProps) {
             <Link href="/collections/dover" className="collection-card group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-500 animate-slide-up border border-stone-200">
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
-                  src="https://pub-ce9098702cc5447ab9a26a9e41c7bf1a.r2.dev/products/134127/134127-dover-coffee-table-109113/0.webp"
+                  src="https://images.lottenfurniture.com/products/134127/134127-dover-coffee-table-109113/0.webp"
                   alt={t('dover_alt')}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -225,7 +225,7 @@ export default async function HomePage({ params }: PageProps) {
             <Link href="/collections/castor" className="collection-card group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-500 animate-slide-up border border-stone-200">
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
-                  src="https://pub-ce9098702cc5447ab9a26a9e41c7bf1a.r2.dev/products/335043/335043-castor-1-5m-tv-cabinet-1141021325/0.webp"
+                  src="https://images.lottenfurniture.com/products/335043/335043-castor-1-5m-tv-cabinet-1141021325/0.webp"
                   alt={t('castor_alt')}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -376,7 +376,7 @@ export default async function HomePage({ params }: PageProps) {
             </div>
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-stone-200">
               <Image
-                src="https://pub-ce9098702cc5447ab9a26a9e41c7bf1a.r2.dev/products/335048/335048-breda-1-5m-tv-cabinet-109167/0.webp"
+                src="https://images.lottenfurniture.com/products/335048/335048-breda-1-5m-tv-cabinet-109167/0.webp"
                 alt={t('workshop_alt')}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

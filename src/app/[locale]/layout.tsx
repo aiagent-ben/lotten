@@ -85,9 +85,6 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
       description,
       images: ['/hero-furniture.jpg'],
     },
-    icons: {
-      icon: '/favicon.ico',
-    },
     manifest: '/site.webmanifest',
   };
 }

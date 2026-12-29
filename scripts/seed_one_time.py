@@ -40,7 +40,7 @@ if not SUPABASE_URL or not SUPABASE_SERVICE_KEY:
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_SERVICE_KEY)
 
 CLEAN_JSON_PATH = Path(__file__).parent.parent / "data" / "clean" / "products.json"
-R2_PUBLIC_DOMAIN = "pub-ce9098702cc5447ab9a26a9e41c7bf1a.r2.dev"
+R2_PUBLIC_DOMAIN = "images.lottenfurniture.com"
 
 
 # ──────────────────────────────────────────────────────────────

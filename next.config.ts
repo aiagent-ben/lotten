@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
+        hostname: 'images.lottenfurniture.com',
+      },
+      // Kept temporarily for existing DB rows until Supabase records are migrated and r2.dev is disabled
+      {
+        protocol: 'https',
         hostname: 'pub-ce9098702cc5447ab9a26a9e41c7bf1a.r2.dev',
       },
       {

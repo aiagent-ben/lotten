@@ -21,7 +21,7 @@ const r2Client = new S3Client({
 });
 
 const R2_BUCKET = process.env.R2_BUCKET_NAME!;
-const R2_PUBLIC_URL = process.env.R2_PUBLIC_URL!; // e.g., https://pub-xxx.r2.dev
+const R2_PUBLIC_URL = process.env.R2_PUBLIC_URL!; // e.g., https://images.lottenfurniture.com
 
 const ALLOWED_FOLDERS = ['products', 'content', 'brands', 'collections', 'lookbooks'];
 
